@@ -1,34 +1,42 @@
 #!/bin/sh
 
-DOCKER_REPO=toertel
-DOCKER_IMAGE=logitech-media-server
-DOCKER_ARCHS="amd64 arm32v7 arm64v8"
+# SPDX-FileCopyrightText: 2020 Mark Jonas <toertel@gmail.com>
+# SPDX-License-Identifier: MIT
 
 # Exit immediately if a command exits with a non-zero status
 set -e
 
-for docker_arch in ${DOCKER_ARCHS}; do
-  case ${docker_arch} in
-    amd64       ) qemu_arch="x86_64" ;;
-    arm32v[5-7] ) qemu_arch="arm" ;;
-    arm64v8     ) qemu_arch="aarch64" ;;
-    *           )
-      echo ERROR: Unsupported architecture \'"${docker_arch}"\'
-      exit 1
-  esac
+if [ "$#" -ne 3 ]; then
+  echo "Usage: $0 REGISTRY_USER REGISTRY_REPO ARCHITECTURE" >&2
+  exit 1
+fi
 
-  # Instantiate templates and fill in variables
-  cp Dockerfile.template "Dockerfile.${docker_arch}"
-  sed -i "s/__BASEIMAGE_ARCH__/${docker_arch}/g" "Dockerfile.${docker_arch}"
-  sed -i "s/__QEMU_ARCH__/${qemu_arch}/g" "Dockerfile.${docker_arch}"
+CONTAINER_REGISTRY_USER="$1"
+CONTAINER_REGISTRY_REPO="$2"
+CONTAINER_ARCH="$3"
 
-  if [ "${docker_arch}" = 'amd64' ]; then
-    # Remove __CROSS_ commands for amd64 (native) builds
-    sed -i "/__CROSS_/d" "Dockerfile.${docker_arch}"
-  else
-    # Activate __CROSS_ commands for cross builds
-    sed -i "s/__CROSS_//g" "Dockerfile.${docker_arch}"
-  fi
+case ${CONTAINER_ARCH} in
+  amd64       ) qemu_arch="x86_64" ;;
+  arm32v[5-7] ) qemu_arch="arm" ;;
+  arm64v8     ) qemu_arch="aarch64" ;;
+  *           )
+    echo ERROR: Unsupported architecture \'"${CONTAINER_ARCH}"\'
+    exit 1
+esac
 
-  docker build -f "Dockerfile.${docker_arch}" -t "${DOCKER_REPO}/${DOCKER_IMAGE}:${docker_arch}-latest" .
-done
+# Instantiate templates and fill in variables
+cp Dockerfile.template "Dockerfile.${CONTAINER_ARCH}"
+sed -i "s/__BASEIMAGE_ARCH__/${CONTAINER_ARCH}/g" "Dockerfile.${CONTAINER_ARCH}"
+sed -i "s/__QEMU_ARCH__/${qemu_arch}/g" "Dockerfile.${CONTAINER_ARCH}"
+
+if [ "${CONTAINER_ARCH}" = 'amd64' ]; then
+  # Remove __CROSS_ commands for amd64 (native) builds
+  sed -i "/__CROSS_/d" "Dockerfile.${CONTAINER_ARCH}"
+else
+  # Activate __CROSS_ commands for cross builds
+  sed -i "s/__CROSS_//g" "Dockerfile.${CONTAINER_ARCH}"
+fi
+
+container_tag="${CONTAINER_REGISTRY_USER}/${CONTAINER_REGISTRY_REPO}:${CONTAINER_ARCH}-latest"
+echo "+++ Build ${container_tag}"
+docker build -f "Dockerfile.${CONTAINER_ARCH}" -t "${container_tag}" .
