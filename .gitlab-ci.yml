@@ -80,6 +80,7 @@ release-latest:
         - docker push "${CONTAINER_REGISTRY_IMAGE}:arm32v7-latest"
         - docker push "${CONTAINER_REGISTRY_IMAGE}:arm64v8-latest"
     rules:
+        # on master branch, no tag
         - if: '$CI_COMMIT_REF_NAME == "master"'
           when: on_success
         - when: never
@@ -110,6 +111,7 @@ release-tagged:
         - docker push "${CONTAINER_REGISTRY_IMAGE}:arm32v7-${CI_COMMIT_TAG}"
         - docker push "${CONTAINER_REGISTRY_IMAGE}:arm64v8-${CI_COMMIT_TAG}"
     rules:
-        - if: '$CI_COMMIT_TAG != null'
+        # version tag on any branch
+        - if: '$CI_COMMIT_TAG =~ /^v/'
           when: on_success
         - when: never
