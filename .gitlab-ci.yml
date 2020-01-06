@@ -95,15 +95,21 @@ release-tagged:
         - docker pull "${CI_REGISTRY_IMAGE}:arm32v7-${CI_COMMIT_REF_SLUG}"
         - docker pull "${CI_REGISTRY_IMAGE}:arm64v8-${CI_COMMIT_REF_SLUG}"
         # Tag images for official registry
+        - docker tag "${CI_REGISTRY_IMAGE}:amd64-${CI_COMMIT_REF_SLUG}"   "${CONTAINER_REGISTRY_IMAGE}:amd64-latest"
+        - docker tag "${CI_REGISTRY_IMAGE}:arm32v7-${CI_COMMIT_REF_SLUG}" "${CONTAINER_REGISTRY_IMAGE}:arm32v7-latest"
+        - docker tag "${CI_REGISTRY_IMAGE}:arm64v8-${CI_COMMIT_REF_SLUG}" "${CONTAINER_REGISTRY_IMAGE}:arm64v8-latest"
         - docker tag "${CI_REGISTRY_IMAGE}:amd64-${CI_COMMIT_REF_SLUG}"   "${CONTAINER_REGISTRY_IMAGE}:amd64-${CI_COMMIT_TAG}"
         - docker tag "${CI_REGISTRY_IMAGE}:arm32v7-${CI_COMMIT_REF_SLUG}" "${CONTAINER_REGISTRY_IMAGE}:arm32v7-${CI_COMMIT_TAG}"
         - docker tag "${CI_REGISTRY_IMAGE}:arm64v8-${CI_COMMIT_REF_SLUG}" "${CONTAINER_REGISTRY_IMAGE}:arm64v8-${CI_COMMIT_TAG}"
         # Push images to official registry
         - docker login ${CONTAINER_REGISTRY} -u "${CONTAINER_REGISTRY_USER}" -p "${CONTAINER_REGISTRY_PASSWORD}"
+        - docker push "${CONTAINER_REGISTRY_IMAGE}:amd64-latest"
+        - docker push "${CONTAINER_REGISTRY_IMAGE}:arm32v7-latest"
+        - docker push "${CONTAINER_REGISTRY_IMAGE}:arm64v8-latest"
         - docker push "${CONTAINER_REGISTRY_IMAGE}:amd64-${CI_COMMIT_TAG}"
         - docker push "${CONTAINER_REGISTRY_IMAGE}:arm32v7-${CI_COMMIT_TAG}"
         - docker push "${CONTAINER_REGISTRY_IMAGE}:arm64v8-${CI_COMMIT_TAG}"
     rules:
-        - if: '$CI_COMMIT_REF_NAME == "master" && $CI_COMMIT_TAG'
+        - if: '$CI_COMMIT_TAG != null'
           when: on_success
         - when: never
