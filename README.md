@@ -86,4 +86,4 @@ Docker images for all supported platforms are built one after the other.
 
 ### References
 - [HomeOps - Building multi-arch docker images](https://lobradov.github.io/Building-docker-multiarch-images/)
-- [How to Build ARM Docker Images on Intel host](http://www.hotblackrobotics.com/en/blog/2018/01/22/docker-images-arm/)
+- [How to Build ARM Docker Images on Intel host](https://hotblackrobotics.github.io/en/blog/2018/01/22/docker-images-arm/)
