@@ -4,7 +4,9 @@
 image: "docker:19.03.5"
 
 services:
-    - "docker:19.03.5-dind"
+    - name: "docker:19.03.5-dind"
+      command: ["--experimental"]    # Enable experimental features in Docker server
+
 
 stages:
     - build
@@ -18,8 +20,12 @@ variables:
     CONTAINER_REGISTRY_IMAGE: $CONTAINER_REGISTRY/$CONTAINER_REGISTRY_USER/$CONTAINER_REGISTRY_REPO
 
 before_script:
-    - docker info
-    - export
+    # Enable experimental features in Docker client (experimental feature are needed for manifest)
+    - mkdir $HOME/.docker
+    - "echo -e '{\n  \"experimental\": \"enabled\"\n}' | tee $HOME/.docker/config.json"
+    - docker version
+#    - docker info
+#    - export
 
 build-amd64:
     stage: build
