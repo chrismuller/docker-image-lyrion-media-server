@@ -7,7 +7,6 @@ services:
     - name: "docker:19.03.5-dind"
       command: ["--experimental"]    # Enable experimental features in Docker server
 
-
 stages:
     - build
     - release
@@ -80,11 +79,21 @@ release-latest:
         - docker tag "${CI_REGISTRY_IMAGE}:amd64-${CI_COMMIT_REF_SLUG}"   "${CONTAINER_REGISTRY_IMAGE}:amd64-latest"
         - docker tag "${CI_REGISTRY_IMAGE}:arm32v7-${CI_COMMIT_REF_SLUG}" "${CONTAINER_REGISTRY_IMAGE}:arm32v7-latest"
         - docker tag "${CI_REGISTRY_IMAGE}:arm64v8-${CI_COMMIT_REF_SLUG}" "${CONTAINER_REGISTRY_IMAGE}:arm64v8-latest"
-        # Push images to official registry
+        # Create multi-arch manifest and annotations
+        - docker manifest create ${CONTAINER_REGISTRY_IMAGE}:latest
+          ${CONTAINER_REGISTRY_IMAGE}:amd64-latest
+          ${CONTAINER_REGISTRY_IMAGE}:arm32v7-latest
+          ${CONTAINER_REGISTRY_IMAGE}:arm64v8-latest
+        - docker manifest annotate ${CONTAINER_REGISTRY_IMAGE}:latest ${CONTAINER_REGISTRY_IMAGE}:arm32v7-latest --os=linux --arch=arm   --variant=v7
+        - docker manifest annotate ${CONTAINER_REGISTRY_IMAGE}:latest ${CONTAINER_REGISTRY_IMAGE}:arm64v8-latest --os=linux --arch=arm64 --variant=v8
+        # Push images and manifest to official registry
         - docker login ${CONTAINER_REGISTRY} -u "${CONTAINER_REGISTRY_USER}" -p "${CONTAINER_REGISTRY_PASSWORD}"
         - docker push "${CONTAINER_REGISTRY_IMAGE}:amd64-latest"
         - docker push "${CONTAINER_REGISTRY_IMAGE}:arm32v7-latest"
         - docker push "${CONTAINER_REGISTRY_IMAGE}:arm64v8-latest"
+        - docker manifest push "${CONTAINER_REGISTRY_IMAGE}:latest"
+        # Validate multi-arch manifest
+        - docker run --rm mplatform/mquery ${CONTAINER_REGISTRY_IMAGE}:latest
     rules:
         # on master branch, no tag
         - if: '$CI_COMMIT_REF_NAME == "master"'
@@ -108,7 +117,20 @@ release-tagged:
         - docker tag "${CI_REGISTRY_IMAGE}:amd64-${CI_COMMIT_REF_SLUG}"   "${CONTAINER_REGISTRY_IMAGE}:amd64-${CI_COMMIT_TAG}"
         - docker tag "${CI_REGISTRY_IMAGE}:arm32v7-${CI_COMMIT_REF_SLUG}" "${CONTAINER_REGISTRY_IMAGE}:arm32v7-${CI_COMMIT_TAG}"
         - docker tag "${CI_REGISTRY_IMAGE}:arm64v8-${CI_COMMIT_REF_SLUG}" "${CONTAINER_REGISTRY_IMAGE}:arm64v8-${CI_COMMIT_TAG}"
-        # Push images to official registry
+        # Create multi-arch manifest and annotations
+        - docker manifest create ${CONTAINER_REGISTRY_IMAGE}:latest
+          ${CONTAINER_REGISTRY_IMAGE}:amd64-latest
+          ${CONTAINER_REGISTRY_IMAGE}:arm32v7-latest
+          ${CONTAINER_REGISTRY_IMAGE}:arm64v8-latest
+        - docker manifest annotate ${CONTAINER_REGISTRY_IMAGE}:latest ${CONTAINER_REGISTRY_IMAGE}:arm32v7-latest --os=linux --arch=arm   --variant=v7
+        - docker manifest annotate ${CONTAINER_REGISTRY_IMAGE}:latest ${CONTAINER_REGISTRY_IMAGE}:arm64v8-latest --os=linux --arch=arm64 --variant=v8
+        - docker manifest create ${CONTAINER_REGISTRY_IMAGE}:${CI_COMMIT_TAG}
+          ${CONTAINER_REGISTRY_IMAGE}:amd64-${CI_COMMIT_TAG}
+          ${CONTAINER_REGISTRY_IMAGE}:arm32v7-${CI_COMMIT_TAG}
+          ${CONTAINER_REGISTRY_IMAGE}:arm64v8-${CI_COMMIT_TAG}
+        - docker manifest annotate ${CONTAINER_REGISTRY_IMAGE}:${CI_COMMIT_TAG} ${CONTAINER_REGISTRY_IMAGE}:arm32v7-${CI_COMMIT_TAG} --os=linux --arch=arm   --variant=v7
+        - docker manifest annotate ${CONTAINER_REGISTRY_IMAGE}:${CI_COMMIT_TAG} ${CONTAINER_REGISTRY_IMAGE}:arm64v8-${CI_COMMIT_TAG} --os=linux --arch=arm64 --variant=v8
+        # Push images and manifests to official registry
         - docker login ${CONTAINER_REGISTRY} -u "${CONTAINER_REGISTRY_USER}" -p "${CONTAINER_REGISTRY_PASSWORD}"
         - docker push "${CONTAINER_REGISTRY_IMAGE}:amd64-latest"
         - docker push "${CONTAINER_REGISTRY_IMAGE}:arm32v7-latest"
@@ -116,6 +138,11 @@ release-tagged:
         - docker push "${CONTAINER_REGISTRY_IMAGE}:amd64-${CI_COMMIT_TAG}"
         - docker push "${CONTAINER_REGISTRY_IMAGE}:arm32v7-${CI_COMMIT_TAG}"
         - docker push "${CONTAINER_REGISTRY_IMAGE}:arm64v8-${CI_COMMIT_TAG}"
+        - docker manifest push "${CONTAINER_REGISTRY_IMAGE}:latest"
+        - docker manifest push "${CONTAINER_REGISTRY_IMAGE}:${CI_COMMIT_TAG}"
+        # Validate multi-arch manifests
+        - docker run --rm mplatform/mquery ${CONTAINER_REGISTRY_IMAGE}:latest
+        - docker run --rm mplatform/mquery ${CONTAINER_REGISTRY_IMAGE}:${CI_COMMIT_TAG}"
     rules:
         # version tag on any branch
         - if: '$CI_COMMIT_TAG =~ /^v/'
