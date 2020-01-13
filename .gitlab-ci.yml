@@ -26,6 +26,13 @@ before_script:
 #    - docker info
 #    - export
 
+.do_build: &do_build
+    - ./build/prepare.sh
+    - ./build/build.sh "${CONTAINER_REGISTRY_USER}" "${CONTAINER_REGISTRY_REPO}" "${CONTAINER_ARCH}"
+    - docker login ${CI_REGISTRY} -u "${CI_REGISTRY_USER}" -p "${CI_REGISTRY_PASSWORD}"
+    - docker tag "toertel/logitech-media-server:${CONTAINER_ARCH}-latest" "${CI_REGISTRY_IMAGE}:${CONTAINER_ARCH}-${CI_COMMIT_REF_SLUG}"
+    - docker push "${CI_REGISTRY_IMAGE}:${CONTAINER_ARCH}-${CI_COMMIT_REF_SLUG}"
+
 build-amd64:
     stage: build
     tags:
@@ -33,11 +40,7 @@ build-amd64:
     script:
         - export CONTAINER_ARCH="amd64"
         - apk update --no-cache && apk add --no-cache wget
-        - ./build/prepare.sh
-        - ./build/build.sh "${CONTAINER_REGISTRY_USER}" "${CONTAINER_REGISTRY_REPO}" "${CONTAINER_ARCH}"
-        - docker login ${CI_REGISTRY} -u "${CI_REGISTRY_USER}" -p "${CI_REGISTRY_PASSWORD}"
-        - docker tag "toertel/logitech-media-server:${CONTAINER_ARCH}-latest" "${CI_REGISTRY_IMAGE}:${CONTAINER_ARCH}-${CI_COMMIT_REF_SLUG}"
-        - docker push "${CI_REGISTRY_IMAGE}:${CONTAINER_ARCH}-${CI_COMMIT_REF_SLUG}"
+        - *do_build
 
 build-arm32v7:
     stage: build
@@ -46,11 +49,7 @@ build-arm32v7:
     script:
         - export CONTAINER_ARCH="arm32v7"
         - apk update && apk add wget
-        - ./build/prepare.sh
-        - ./build/build.sh "${CONTAINER_REGISTRY_USER}" "${CONTAINER_REGISTRY_REPO}" "${CONTAINER_ARCH}"
-        - docker login ${CI_REGISTRY} -u "${CI_REGISTRY_USER}" -p "${CI_REGISTRY_PASSWORD}"
-        - docker tag "toertel/logitech-media-server:${CONTAINER_ARCH}-latest" "${CI_REGISTRY_IMAGE}:${CONTAINER_ARCH}-${CI_COMMIT_REF_SLUG}"
-        - docker push "${CI_REGISTRY_IMAGE}:${CONTAINER_ARCH}-${CI_COMMIT_REF_SLUG}"
+        - *do_build
 
 build-arm64v8:
     stage: build
@@ -59,11 +58,7 @@ build-arm64v8:
     script:
         - export CONTAINER_ARCH="arm64v8"
         - apk update && apk add wget
-        - ./build/prepare.sh
-        - ./build/build.sh "${CONTAINER_REGISTRY_USER}" "${CONTAINER_REGISTRY_REPO}" "${CONTAINER_ARCH}"
-        - docker login ${CI_REGISTRY} -u "${CI_REGISTRY_USER}" -p "${CI_REGISTRY_PASSWORD}"
-        - docker tag "toertel/logitech-media-server:${CONTAINER_ARCH}-latest" "${CI_REGISTRY_IMAGE}:${CONTAINER_ARCH}-${CI_COMMIT_REF_SLUG}"
-        - docker push "${CI_REGISTRY_IMAGE}:${CONTAINER_ARCH}-${CI_COMMIT_REF_SLUG}"
+        - *do_build
 
 release-latest:
     stage: release
