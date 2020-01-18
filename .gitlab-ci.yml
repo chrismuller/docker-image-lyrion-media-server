@@ -18,14 +18,6 @@ variables:
     CONTAINER_REGISTRY_REPO: logitech-media-server
     CONTAINER_REGISTRY_IMAGE: $CONTAINER_REGISTRY/$CONTAINER_REGISTRY_USER/$CONTAINER_REGISTRY_REPO
 
-before_script:
-    # Enable experimental features in Docker client (experimental feature are needed for manifest)
-    - mkdir $HOME/.docker
-    - "echo -e '{\n  \"experimental\": \"enabled\"\n}' | tee $HOME/.docker/config.json"
-    - docker version
-#    - docker info
-#    - export
-
 .do_install_tools: &do_install_tools
     - apk update --no-cache && apk add --no-cache wget
 
@@ -62,6 +54,12 @@ build-arm64v8:
         - *do_install_tools
         - export CONTAINER_ARCH="arm64v8"
         - *do_build
+
+# Enable experimental features in Docker client (experimental feature are needed for manifest)
+.do_docker_experimental: &do_docker_experimental
+    - mkdir $HOME/.docker
+    - "echo -e '{\n  \"experimental\": \"enabled\"\n}' | tee $HOME/.docker/config.json"
+    - docker version
 
 .do_release_pull: &do_release_pull
     # Pull previously built images from CI registry
@@ -119,6 +117,7 @@ release-latest:
     tags:
         - docker
     script:
+        - *do_docker_experimental
         - *do_release_pull
         - *do_release_latest
     rules:
@@ -132,6 +131,7 @@ release-tagged:
     tags:
         - docker
     script:
+        - *do_docker_experimental
         - *do_release_pull
         - *do_release_latest
         - *do_release_tagged
