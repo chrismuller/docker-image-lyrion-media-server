@@ -26,6 +26,9 @@ before_script:
 #    - docker info
 #    - export
 
+.do_install_tools: &do_install_tools
+    - apk update --no-cache && apk add --no-cache wget
+
 .do_build: &do_build
     - ./build/prepare.sh
     - ./build/build.sh "${CONTAINER_REGISTRY_USER}" "${CONTAINER_REGISTRY_REPO}" "${CONTAINER_ARCH}"
@@ -38,8 +41,8 @@ build-amd64:
     tags:
         - docker
     script:
+        - *do_install_tools
         - export CONTAINER_ARCH="amd64"
-        - apk update --no-cache && apk add --no-cache wget
         - *do_build
 
 build-arm32v7:
@@ -47,8 +50,8 @@ build-arm32v7:
     tags:
         - docker
     script:
+        - *do_install_tools
         - export CONTAINER_ARCH="arm32v7"
-        - apk update && apk add wget
         - *do_build
 
 build-arm64v8:
@@ -56,8 +59,8 @@ build-arm64v8:
     tags:
         - docker
     script:
+        - *do_install_tools
         - export CONTAINER_ARCH="arm64v8"
-        - apk update && apk add wget
         - *do_build
 
 .do_release_pull: &do_release_pull
