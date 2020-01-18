@@ -17,16 +17,18 @@ variables:
 #   CONTAINER_REGISTRY_PASSWORD: see Settings > CI / CD > Variables
     CONTAINER_REGISTRY_REPO: logitech-media-server
     CONTAINER_REGISTRY_IMAGE: $CONTAINER_REGISTRY/$CONTAINER_REGISTRY_USER/$CONTAINER_REGISTRY_REPO
+    BUILD_TAG: ${CI_COMMIT_REF_SLUG}_${CI_PIPELINE_ID}
 
 .do_install_tools: &do_install_tools
     - apk update --no-cache && apk add --no-cache wget
 
+# Build image for given CONTAINER_ARCH and push to CI registry with BUILD_TAG
 .do_build: &do_build
     - ./build/prepare.sh
     - ./build/build.sh "${CONTAINER_REGISTRY_USER}" "${CONTAINER_REGISTRY_REPO}" "${CONTAINER_ARCH}"
     - docker login ${CI_REGISTRY} -u "${CI_REGISTRY_USER}" -p "${CI_REGISTRY_PASSWORD}"
-    - docker tag "toertel/logitech-media-server:${CONTAINER_ARCH}-latest" "${CI_REGISTRY_IMAGE}:${CONTAINER_ARCH}-${CI_COMMIT_REF_SLUG}"
-    - docker push "${CI_REGISTRY_IMAGE}:${CONTAINER_ARCH}-${CI_COMMIT_REF_SLUG}"
+    - docker tag "toertel/logitech-media-server:${CONTAINER_ARCH}-latest" "${CI_REGISTRY_IMAGE}:${CONTAINER_ARCH}-${BUILD_TAG}"
+    - docker push "${CI_REGISTRY_IMAGE}:${CONTAINER_ARCH}-${BUILD_TAG}"
 
 build-amd64:
     stage: build
@@ -65,16 +67,16 @@ build-arm64v8:
 .do_ci_registry_pull: &do_ci_registry_pull
     # Pull previously built images from CI registry
     - docker login ${CI_REGISTRY} -u "${CI_REGISTRY_USER}" -p "${CI_REGISTRY_PASSWORD}"
-    - docker pull "${CI_REGISTRY_IMAGE}:amd64-${CI_COMMIT_REF_SLUG}"
-    - docker pull "${CI_REGISTRY_IMAGE}:arm32v7-${CI_COMMIT_REF_SLUG}"
-    - docker pull "${CI_REGISTRY_IMAGE}:arm64v8-${CI_COMMIT_REF_SLUG}"
+    - docker pull "${CI_REGISTRY_IMAGE}:amd64-${BUILD_TAG}"
+    - docker pull "${CI_REGISTRY_IMAGE}:arm32v7-${BUILD_TAG}"
+    - docker pull "${CI_REGISTRY_IMAGE}:arm64v8-${BUILD_TAG}"
 
 # Push images to container registry and apply IMAGE_TAG
 .do_container_registry_push: &do_container_registry_push
     # Tag images for official registry
-    - docker tag "${CI_REGISTRY_IMAGE}:amd64-${CI_COMMIT_REF_SLUG}"   "${CONTAINER_REGISTRY_IMAGE}:amd64-${IMAGE_TAG}"
-    - docker tag "${CI_REGISTRY_IMAGE}:arm32v7-${CI_COMMIT_REF_SLUG}" "${CONTAINER_REGISTRY_IMAGE}:arm32v7-${IMAGE_TAG}"
-    - docker tag "${CI_REGISTRY_IMAGE}:arm64v8-${CI_COMMIT_REF_SLUG}" "${CONTAINER_REGISTRY_IMAGE}:arm64v8-${IMAGE_TAG}"
+    - docker tag "${CI_REGISTRY_IMAGE}:amd64-${BUILD_TAG}"   "${CONTAINER_REGISTRY_IMAGE}:amd64-${IMAGE_TAG}"
+    - docker tag "${CI_REGISTRY_IMAGE}:arm32v7-${BUILD_TAG}" "${CONTAINER_REGISTRY_IMAGE}:arm32v7-${IMAGE_TAG}"
+    - docker tag "${CI_REGISTRY_IMAGE}:arm64v8-${BUILD_TAG}" "${CONTAINER_REGISTRY_IMAGE}:arm64v8-${IMAGE_TAG}"
     # Push images to official registry
     - docker login ${CONTAINER_REGISTRY} -u "${CONTAINER_REGISTRY_USER}" -p "${CONTAINER_REGISTRY_PASSWORD}"
     - docker push "${CONTAINER_REGISTRY_IMAGE}:amd64-${IMAGE_TAG}"
