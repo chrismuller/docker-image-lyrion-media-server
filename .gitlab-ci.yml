@@ -54,7 +54,7 @@ reuse:
         - apk update --no-cache && apk add --no-cache python3 git
         - pip3 install --upgrade pip
         - pip3 install fsfe-reuse
-        - reuse lint || true
+        - reuse lint
 
 
 ########## stage build ##########
