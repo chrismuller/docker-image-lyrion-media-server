@@ -1,3 +1,8 @@
+# SPDX-FileCopyrightText: 2017 Valentijn Verhallen <valentijn@letstalk.nl>
+# SPDX-FileCopyrightText: 2020 Mark Jonas <toertel@gmail.com>
+#
+# SPDX-License-Identifier: MIT
+
 .env
 qemu-aarch64-static
 qemu-arm-static

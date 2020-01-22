@@ -1,3 +1,11 @@
+<!--
+SPDX-FileCopyrightText: 2014 JingleManSweep
+SPDX-FileCopyrightText: 2015-2018 Lars Kellogg-Stedman <lars@oddbit.com>
+SPDX-FileCopyrightText: 2019-2020 Mark Jonas <toertel@gmail.com>
+
+SPDX-License-Identifier: MIT
+-->
+
 # Docker Container for Logitech Media Server
 
 This is a Docker image for running the Logitech Media Server package

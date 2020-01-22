@@ -1,5 +1,10 @@
 #!/bin/sh
 
+# SPDX-FileCopyrightText: 2015-2017 Lars Kellogg-Stedman <lars@oddbit.com>
+# SPDX-FileCopyrightText: 2017 Richard van den Berg <richard@vdberg.org>
+#
+# SPDX-License-Identifier: MIT
+
 : "${SQUEEZE_UID:=1000}"
 : "${SQUEEZE_GID:=1000}"
 

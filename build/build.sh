@@ -1,6 +1,7 @@
 #!/bin/sh
 
 # SPDX-FileCopyrightText: 2020 Mark Jonas <toertel@gmail.com>
+#
 # SPDX-License-Identifier: MIT
 
 # Exit immediately if a command exits with a non-zero status

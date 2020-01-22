@@ -1,6 +1,7 @@
 #!/bin/sh
 
 # SPDX-FileCopyrightText: 2020 Mark Jonas <toertel@gmail.com>
+#
 # SPDX-License-Identifier: MIT
 
 QEMU_VERSION=v3.1.0-2

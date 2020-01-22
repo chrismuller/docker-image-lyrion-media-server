@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2017 Valentijn Verhallen <valentijn@letstalk.nl>
+#
+# SPDX-License-Identifier: MIT
+
 # The "init:" keyword, below, requires either version "2.2"
 # or "2.3".
 version: "2.3"
