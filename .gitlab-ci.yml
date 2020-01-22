@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: MIT
 
 stages:
+    - check
     - build
     - release
 
@@ -12,6 +13,12 @@ variables:
     CONTAINER_REGISTRY_REPO: logitech-media-server
     CONTAINER_REGISTRY_IMAGE: $CONTAINER_REGISTRY/$CONTAINER_REGISTRY_USER/$CONTAINER_REGISTRY_REPO
     BUILD_TAG: ${CI_COMMIT_REF_SLUG}_${CI_PIPELINE_ID}
+
+.check_job:
+    stage: check
+    image: "alpine:latest"
+    tags:
+        - docker
 
 .docker_job:
     image: "docker:19.03.5"
@@ -28,6 +35,14 @@ variables:
 .release_job:
     extends: .docker_job
     stage: release
+
+check:
+    extends: .check_job
+    script:
+        - apk update --no-cache && apk add --no-cache python3 git
+        - pip3 install --upgrade pip
+        - pip3 install fsfe-reuse
+        - reuse lint || true
 
 .do_install_tools: &do_install_tools
     - apk update --no-cache && apk add --no-cache wget
