@@ -1,12 +1,6 @@
 # SPDX-FileCopyrightText: 2020 Mark Jonas <toertel@gmail.com>
 # SPDX-License-Identifier: MIT
 
-image: "docker:19.03.5"
-
-services:
-    - name: "docker:19.03.5-dind"
-      command: ["--experimental"]    # Enable experimental features in Docker server
-
 stages:
     - build
     - release
@@ -18,6 +12,22 @@ variables:
     CONTAINER_REGISTRY_REPO: logitech-media-server
     CONTAINER_REGISTRY_IMAGE: $CONTAINER_REGISTRY/$CONTAINER_REGISTRY_USER/$CONTAINER_REGISTRY_REPO
     BUILD_TAG: ${CI_COMMIT_REF_SLUG}_${CI_PIPELINE_ID}
+
+.docker_job:
+    image: "docker:19.03.5"
+    services:
+        - name: "docker:19.03.5-dind"
+          command: ["--experimental"]    # Enable experimental features in Docker server
+    tags:
+        - docker
+
+.build_job:
+    extends: .docker_job
+    stage: build
+
+.release_job:
+    extends: .docker_job
+    stage: release
 
 .do_install_tools: &do_install_tools
     - apk update --no-cache && apk add --no-cache wget
@@ -31,27 +41,21 @@ variables:
     - docker push "${CI_REGISTRY_IMAGE}:${CONTAINER_ARCH}-${BUILD_TAG}"
 
 build-amd64:
-    stage: build
-    tags:
-        - docker
+    extends: .build_job
     script:
         - *do_install_tools
         - export CONTAINER_ARCH="amd64"
         - *do_build
 
 build-arm32v7:
-    stage: build
-    tags:
-        - docker
+    extends: .build_job
     script:
         - *do_install_tools
         - export CONTAINER_ARCH="arm32v7"
         - *do_build
 
 build-arm64v8:
-    stage: build
-    tags:
-        - docker
+    extends: .build_job
     script:
         - *do_install_tools
         - export CONTAINER_ARCH="arm64v8"
@@ -95,9 +99,7 @@ build-arm64v8:
     - docker run --rm mplatform/mquery ${CONTAINER_REGISTRY_IMAGE}:${IMAGE_TAG}
 
 release-latest:
-    stage: release
-    tags:
-        - docker
+    extends: .release_job
     script:
         - *do_docker_experimental
         - *do_ci_registry_pull
@@ -110,9 +112,7 @@ release-latest:
         - when: never
 
 release-tagged:
-    stage: release
-    tags:
-        - docker
+    extends: .release_job
     script:
         - *do_docker_experimental
         - *do_ci_registry_pull
