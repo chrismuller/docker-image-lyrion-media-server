@@ -14,6 +14,9 @@ variables:
     CONTAINER_REGISTRY_IMAGE: $CONTAINER_REGISTRY/$CONTAINER_REGISTRY_USER/$CONTAINER_REGISTRY_REPO
     BUILD_TAG: ${CI_COMMIT_REF_SLUG}_${CI_PIPELINE_ID}
 
+
+########## job templates ##########
+
 .check_job:
     stage: check
     image: "alpine:latest"
@@ -36,6 +39,9 @@ variables:
     extends: .docker_job
     stage: release
 
+
+########## stage check ##########
+
 check:
     extends: .check_job
     script:
@@ -43,6 +49,9 @@ check:
         - pip3 install --upgrade pip
         - pip3 install fsfe-reuse
         - reuse lint || true
+
+
+########## stage build ##########
 
 .do_install_tools: &do_install_tools
     - apk update --no-cache && apk add --no-cache wget
@@ -75,6 +84,9 @@ build-arm64v8:
         - *do_install_tools
         - export CONTAINER_ARCH="arm64v8"
         - *do_build
+
+
+########## stage release ##########
 
 # Enable experimental features in Docker client (experimental feature are needed for manifest)
 .do_docker_experimental: &do_docker_experimental
