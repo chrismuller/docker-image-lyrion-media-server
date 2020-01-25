@@ -3,10 +3,12 @@ LABEL maintainer="Mark Jonas <toertel@gmail.com>"
 
 __CROSS_COPY qemu-__QEMU_ARCH__-static /usr/bin/
 
+ARG LMS_VERSION=7.9.2
+ARG LMS_URL=http://downloads.slimdevices.com/LogitechMediaServer_v${LMS_VERSION}/logitechmediaserver_${LMS_VERSION}_all.deb
+
 ENV SQUEEZE_VOL /srv/squeezebox
 ENV LANG C.UTF-8
 ENV DEBIAN_FRONTEND noninteractive
-ENV PACKAGE_VERSION_URL=http://www.mysqueezebox.com/update/?version=7.9.0&revision=1&geturl=1&os=deb
 
 RUN apt-get update && \
 	apt-get -y install \
@@ -21,8 +23,7 @@ RUN apt-get update && \
 		&& \
 	apt-get clean
 
-RUN url=$(curl "$PACKAGE_VERSION_URL") && \
-	curl -Lsf -o /tmp/logitechmediaserver.deb $url && \
+RUN curl -Lsf -o /tmp/logitechmediaserver.deb $LMS_URL && \
 	dpkg -i /tmp/logitechmediaserver.deb && \
 	rm -f /tmp/logitechmediaserver.deb && \
 	apt-get clean
