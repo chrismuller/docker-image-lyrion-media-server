@@ -19,7 +19,6 @@ variables:
 
 .check_job:
     stage: check
-    image: "alpine:latest"
     tags:
         - docker
 
@@ -42,8 +41,15 @@ variables:
 
 ########## stage check ##########
 
-check:
+shellcheck:
     extends: .check_job
+    image: "koalaman/shellcheck-alpine:v0.7.0"
+    script:
+        - find . -name '*.sh' -print0 | xargs -0 shellcheck
+
+reuse:
+    extends: .check_job
+    image: "alpine:latest"
     script:
         - apk update --no-cache && apk add --no-cache python3 git
         - pip3 install --upgrade pip
