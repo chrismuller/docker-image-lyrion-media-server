@@ -63,10 +63,17 @@ reuse:
 .do_install_tools: &do_install_tools
     - apk update --no-cache && apk add --no-cache wget
 
-# Build image for given CONTAINER_ARCH and push to CI registry with BUILD_TAG
+# Build image for given CONTAINER_ARCH
 .do_build: &do_build
     - ./build/prepare.sh
     - ./build/build.sh "${CONTAINER_REGISTRY_USER}" "${CONTAINER_REGISTRY_REPO}" "${CONTAINER_ARCH}"
+
+# Test image for given CONTAINER_ARCH
+.do_test: &do_test
+    - ./build/test.sh "toertel/logitech-media-server:${CONTAINER_ARCH}-latest"
+
+# Push CONTAINER_ARCH image to CI registry with BUILD_TAG
+.do_ci_registry_push: &do_ci_registry_push
     - docker login ${CI_REGISTRY} -u "${CI_REGISTRY_USER}" -p "${CI_REGISTRY_PASSWORD}"
     - docker tag "toertel/logitech-media-server:${CONTAINER_ARCH}-latest" "${CI_REGISTRY_IMAGE}:${CONTAINER_ARCH}-${BUILD_TAG}"
     - docker push "${CI_REGISTRY_IMAGE}:${CONTAINER_ARCH}-${BUILD_TAG}"
@@ -77,6 +84,8 @@ build-amd64:
         - *do_install_tools
         - export CONTAINER_ARCH="amd64"
         - *do_build
+        - *do_test
+        - *do_ci_registry_push
 
 build-arm32v7:
     extends: .build_job
@@ -84,6 +93,8 @@ build-arm32v7:
         - *do_install_tools
         - export CONTAINER_ARCH="arm32v7"
         - *do_build
+        - *do_test
+        - *do_ci_registry_push
 
 build-arm64v8:
     extends: .build_job
@@ -91,6 +102,8 @@ build-arm64v8:
         - *do_install_tools
         - export CONTAINER_ARCH="arm64v8"
         - *do_build
+#        - *do_test        # DEACTIVATED BECAUSE OF KNOWN DEFECT #15 "arm64v8 image fails with Perl error"
+        - *do_ci_registry_push
 
 
 ########## stage release ##########

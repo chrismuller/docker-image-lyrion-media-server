@@ -92,6 +92,14 @@ Docker images for all supported platforms are built one after the other.
 ./build/build-all.sh
 ```
 
+### Test Docker image
+You can run a suite of tests on an image. Pass the name of the image to
+test.
+
+```
+./build/test.sh toertel/logitech-media-server:arm32v7-latest
+```
+
 ### References
 - [HomeOps - Building multi-arch docker images](https://lobradov.github.io/Building-docker-multiarch-images/)
 - [How to Build ARM Docker Images on Intel host](https://hotblackrobotics.github.io/en/blog/2018/01/22/docker-images-arm/)
