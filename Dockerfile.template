@@ -4,7 +4,7 @@
 #
 # SPDX-License-Identifier: MIT
 
-FROM __BASEIMAGE_ARCH__/ubuntu:xenial
+FROM __BASEIMAGE_ARCH__/debian:buster-slim
 LABEL maintainer="Mark Jonas <toertel@gmail.com>"
 
 __CROSS_COPY qemu-__QEMU_ARCH__-static /usr/bin/

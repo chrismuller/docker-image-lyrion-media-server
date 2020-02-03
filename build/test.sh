@@ -50,8 +50,8 @@ setup() {
     docker exec -t ${CONTAINER} apt-get update -y -qq
     test_eval $? "Update package db."
 
-    docker exec -t ${CONTAINER} apt-get install -y -qq netcat
-    test_eval $? "Install netcat."
+    docker exec -t ${CONTAINER} apt-get install -y -qq netcat procps
+    test_eval $? "Install additional packages."
 }
 
 teardown() {
