@@ -102,7 +102,7 @@ build-arm64v8:
         - *do_install_tools
         - export CONTAINER_ARCH="arm64v8"
         - *do_build
-#        - *do_test        # DEACTIVATED BECAUSE OF KNOWN DEFECT #15 "arm64v8 image fails with Perl error"
+        - *do_test
         - *do_ci_registry_push
 
 
