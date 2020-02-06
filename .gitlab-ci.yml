@@ -50,11 +50,8 @@ shellcheck:
 
 reuse:
     extends: .check_job
-    image: "alpine:latest"
+    image: "fsfe/reuse:0.8.0"
     script:
-        - apk update --no-cache && apk add --no-cache python3 git
-        - pip3 install --upgrade pip
-        - pip3 install fsfe-reuse
         - reuse lint
 
 
