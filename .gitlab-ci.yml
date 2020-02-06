@@ -140,7 +140,7 @@ build-arm64v8:
     # Push manifest to official registry
     - docker manifest push "${CONTAINER_REGISTRY_IMAGE}:${IMAGE_TAG}"
     # Validate multi-arch manifest
-    - docker run --rm mplatform/mquery ${CONTAINER_REGISTRY_IMAGE}:${IMAGE_TAG}
+    - docker run --rm mplatform/mquery:v0.2 ${CONTAINER_REGISTRY_IMAGE}:${IMAGE_TAG}
 
 release-latest:
     extends: .release_job
