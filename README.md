@@ -6,6 +6,9 @@ SPDX-FileCopyrightText: 2019-2020 Mark Jonas <toertel@gmail.com>
 SPDX-License-Identifier: MIT
 -->
 
+[![Pipeline status](https://gitlab.com/toertel/docker-image-logitech-media-server/badges/master/pipeline.svg)](https://gitlab.com/toertel/docker-image-logitech-media-server/pipelines)
+[![REUSE status](https://reuse.software/badge/reuse-compliant.svg)](https://api.reuse.software/info/gitlab.com/toertel/docker-image-logitech-media-server)
+
 # Docker Container for Logitech Media Server
 
 This is a Docker image for running the Logitech Media Server package
