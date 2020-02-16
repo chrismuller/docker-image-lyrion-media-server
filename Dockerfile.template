@@ -14,7 +14,8 @@ ARG LMS_URL=http://downloads.slimdevices.com/LogitechMediaServer_v${LMS_VERSION}
 
 ENV SQUEEZE_VOL /srv/squeezebox
 ENV LANG C.UTF-8
-ENV DEBIAN_FRONTEND noninteractive
+
+ARG DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get update && \
 	apt-get -y install \
