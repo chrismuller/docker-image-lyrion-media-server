@@ -82,7 +82,7 @@ test_ports() {
 }
 
 test_gui() {
-    docker exec -t ${CONTAINER} wget -q -O - http://localhost:9000 | grep -q "<title>Logitech Media Server</title>"
+    docker exec -t ${CONTAINER} curl -s http://localhost:9000 | grep -q "<title>Logitech Media Server</title>"
     test_eval $? "Logitech Media Server web UI is up."
 }
 
