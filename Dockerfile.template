@@ -18,9 +18,10 @@ ENV LANG C.UTF-8
 ARG DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get update && \
-	apt-get -y install \
+	apt-get -y --no-install-recommends install \
 		curl \
 		wget \
+		ca-certificates \
 		faad \
 		flac \
 		lame \
