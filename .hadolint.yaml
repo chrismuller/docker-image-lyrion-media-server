@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: 2020 Mark Jonas <toertel@gmail.com>
+#
+# SPDX-License-Identifier: MIT
+
+ignored:
+    - DL3008 # Pin versions in apt-get install.

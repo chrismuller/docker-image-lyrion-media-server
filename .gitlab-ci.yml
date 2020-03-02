@@ -63,6 +63,14 @@ dockerfilelint:
         - /dockerfilelint/bin/dockerfilelint --version
         - sed "s/__CROSS_//g" Dockerfile.template | /dockerfilelint/bin/dockerfilelint
 
+hadolint:
+    extends: .check_job
+    image: "hadolint/hadolint:v1.17.5-alpine"
+    script:
+        - sed "s/__CROSS_//g" Dockerfile.template > Dockerfile.hadolint
+        - hadolint --version
+        - hadolint Dockerfile.hadolint
+
 ########## stage build ##########
 
 .do_install_tools: &do_install_tools
