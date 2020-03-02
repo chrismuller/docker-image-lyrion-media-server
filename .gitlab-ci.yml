@@ -54,6 +54,14 @@ reuse:
     script:
         - reuse lint
 
+dockerfilelint:
+    extends: .check_job
+    image:
+        name: "replicated/dockerfilelint:eaca957"
+        entrypoint: [""]
+    script:
+        - /dockerfilelint/bin/dockerfilelint --version
+        - sed "s/__CROSS_//g" Dockerfile.template | /dockerfilelint/bin/dockerfilelint
 
 ########## stage build ##########
 
