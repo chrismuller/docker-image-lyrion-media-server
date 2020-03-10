@@ -38,6 +38,8 @@ variables:
 .release_job:
     extends: .docker_job
     stage: release
+    variables:
+        GIT_STRATEGY: none
 
 
 ########## stage check ##########
