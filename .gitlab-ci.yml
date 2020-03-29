@@ -57,7 +57,7 @@ shellcheck:
 
 reuse:
     extends: .check_job
-    image: "fsfe/reuse:0.8.0"
+    image: "fsfe/reuse:0.8.1"
     script:
         - reuse lint
 
