@@ -14,6 +14,11 @@ variables:
     CONTAINER_REGISTRY_REPO: logitech-media-server
     CONTAINER_REGISTRY_IMAGE: $CONTAINER_REGISTRY/$CONTAINER_REGISTRY_USER/$CONTAINER_REGISTRY_REPO
     BUILD_TAG: ${CI_COMMIT_REF_SLUG}_${CI_PIPELINE_ID}
+    # Specify to Docker where to create the certificates, Docker will
+    # create them automatically on boot, and will create
+    # `/certs/client` that will be shared between the service and job
+    # container, thanks to volume mount from config.toml
+    DOCKER_TLS_CERTDIR: "/certs"
 
 
 ########## job templates ##########
