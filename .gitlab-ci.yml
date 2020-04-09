@@ -54,6 +54,7 @@ shellcheck:
     image: "koalaman/shellcheck-alpine:v0.7.1"
     script:
         - find . -name '*.sh' -print0 | xargs -0 shellcheck
+    allow_failure: true
 
 reuse:
     extends: .check_job
@@ -69,6 +70,7 @@ dockerfilelint:
     script:
         - /dockerfilelint/bin/dockerfilelint --version
         - sed "s/__CROSS_//g" Dockerfile.template | /dockerfilelint/bin/dockerfilelint
+    allow_failure: true
 
 hadolint:
     extends: .check_job
@@ -77,6 +79,7 @@ hadolint:
         - sed "s/__CROSS_//g" Dockerfile.template > Dockerfile.hadolint
         - hadolint --version
         - hadolint Dockerfile.hadolint
+    allow_failure: true
 
 ########## stage build ##########
 
