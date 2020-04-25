@@ -36,6 +36,9 @@ RUN apt-get update && \
 	apt-get clean && \
 	rm -rf /var/lib/apt/lists/*
 
+# Add Google Music plugin
+{% include "google-music.j2" %}
+
 RUN curl -Lsf -o /tmp/logitechmediaserver.deb ${LMS_URL} && \
 	dpkg -i /tmp/logitechmediaserver.deb && \
 	rm -f /tmp/logitechmediaserver.deb && \

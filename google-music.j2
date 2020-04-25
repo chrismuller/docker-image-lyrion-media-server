@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2020 Ben Kochie <superq@gmail.com>
+#
+# SPDX-License-Identifier: MIT
+
+RUN apt-get update && \
+	apt-get -y --no-install-recommends install \
+		libinline-python-perl \
+		libio-socket-ssl-perl \
+		python-appdirs \
+		python-chardet \
+		python-dateutil \
+		python-decorator \
+		python-future \
+		python-httplib2 \
+		python-lxml \
+		python-mechanicalsoup \
+		python-mock \
+		python-mutagen \
+		python-oauth2client \
+		python-pip \
+		python-proboscis \
+		python-protobuf \
+		python-pycryptodome \
+		python-setuptools \
+		python-validictory \
+		python-wheel \
+		&& \
+	pip install gmusicapi==12.1.1 && \
+	apt-get clean && \
+	rm -rf /var/lib/apt/lists/*

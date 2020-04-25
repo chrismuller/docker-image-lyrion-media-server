@@ -63,6 +63,16 @@ for example:
 AUDIO_DIR=/home/USERNAME/Music
 ```
 
+## Plugins
+
+This image comes with prerequisites for some 3rd party plugins.
+
+### Google Music
+
+To enable the [Google Music Plugin](https://github.com/squeezebox-googlemusic/squeezebox-googlemusic/), add the plugin XML URL to the Plugins settings page. You will also need to follow the [Usage Instructions](https://github.com/squeezebox-googlemusic/squeezebox-googlemusic/#usage) to setup authentication.
+
+    https://squeezebox-googlemusic.github.io/squeezebox-googlemusic/repository/repo.xml
+
 ## Image building process
 
 ### Register QEMU binfmt_misc handlers
