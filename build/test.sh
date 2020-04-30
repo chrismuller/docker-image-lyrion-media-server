@@ -86,6 +86,11 @@ test_gui() {
     test_eval $? "Logitech Media Server web UI is up."
 }
 
+test_tls() {
+    docker exec -t ${CONTAINER} curl -vs https://www.google.com 2>&1 | grep "SSL certificate verify ok"
+    test_eval $? "TLS / HTTPS access (to www.google.com) works."
+}
+
 test_eval() {
     if [ "$1" -ne 0 ]; then
         echo "FAIL: $2"
@@ -100,3 +105,4 @@ setup
 test_processes
 test_ports
 test_gui
+test_tls
