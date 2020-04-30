@@ -3,6 +3,7 @@
 # SPDX-License-Identifier: MIT
 
 stages:
+    - prepare
     - check
     - build
     - release
@@ -22,6 +23,9 @@ variables:
 
 
 ########## job templates ##########
+
+.prepare_job:
+    stage: prepare
 
 .check_job:
     stage: check
@@ -47,14 +51,27 @@ variables:
         GIT_STRATEGY: none
 
 
-########## stage check ##########
+########## stage prepare ##########
 
-shellcheck:
-    extends: .check_job
-    image: "koalaman/shellcheck-alpine:v0.7.1"
+prepare-dockerfiles:
+    extends: .prepare_job
+    image: "debian:buster-slim"
     script:
-        - find . -name '*.sh' -print0 | xargs -0 shellcheck
-    allow_failure: true
+        - apt-get update
+        - apt-get install -y --no-install-recommends python-pip python-setuptools python-wheel
+        - pip install j2cli
+        - ./build/create.sh amd64
+        - ./build/create.sh arm32v7
+        - ./build/create.sh arm64v8
+    artifacts:
+        paths:
+            - Dockerfile.amd64
+            - Dockerfile.arm32v7
+            - Dockerfile.arm64v8
+        expire_in: 1 week
+
+
+########## stage check ##########
 
 reuse:
     extends: .check_job
@@ -69,17 +86,28 @@ dockerfilelint:
         entrypoint: [""]
     script:
         - /dockerfilelint/bin/dockerfilelint --version
-        - sed "s/__CROSS_//g" Dockerfile.template | /dockerfilelint/bin/dockerfilelint
+        - /dockerfilelint/bin/dockerfilelint < Dockerfile.amd64
+        - /dockerfilelint/bin/dockerfilelint < Dockerfile.arm32v7
+        - /dockerfilelint/bin/dockerfilelint < Dockerfile.arm64v8
     allow_failure: true
 
 hadolint:
     extends: .check_job
     image: "hadolint/hadolint:v1.17.5-alpine"
     script:
-        - sed "s/__CROSS_//g" Dockerfile.template > Dockerfile.hadolint
         - hadolint --version
-        - hadolint Dockerfile.hadolint
+        - hadolint Dockerfile.amd64
+        - hadolint Dockerfile.arm32v7
+        - hadolint Dockerfile.arm64v8
     allow_failure: true
+
+shellcheck:
+    extends: .check_job
+    image: "koalaman/shellcheck-alpine:v0.7.1"
+    script:
+        - find . -name '*.sh' -print0 | xargs -0 shellcheck
+    allow_failure: true
+
 
 ########## stage build ##########
 

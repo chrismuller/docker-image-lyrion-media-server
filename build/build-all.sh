@@ -12,5 +12,6 @@ CONTAINER_ARCHS="amd64 arm32v7 arm64v8"
 set -e
 
 for container_arch in ${CONTAINER_ARCHS}; do
+    ./build/create.sh "${container_arch}"
     ./build/build.sh "${CONTAINER_REGISTRY_USER}" "${CONTAINER_REGISTRY_REPO}" "${container_arch}"
 done
