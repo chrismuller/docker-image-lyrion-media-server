@@ -116,7 +116,7 @@ shellcheck:
 
 # Build image for given CONTAINER_ARCH
 .do_build: &do_build
-    - ./build/prepare.sh
+    - ./build/prepare.sh "${QEMU_ARCH}"
     - ./build/build.sh "${CONTAINER_REGISTRY_USER}" "${CONTAINER_REGISTRY_REPO}" "${CONTAINER_ARCH}"
 
 # Test image for given CONTAINER_ARCH
@@ -133,7 +133,7 @@ build-amd64:
     extends: .build_job
     script:
         - *do_install_tools
-        - export CONTAINER_ARCH="amd64"
+        - export CONTAINER_ARCH="amd64" QEMU_ARCH="x86_64"
         - *do_build
         - *do_test
         - *do_ci_registry_push
@@ -142,7 +142,7 @@ build-arm32v7:
     extends: .build_job
     script:
         - *do_install_tools
-        - export CONTAINER_ARCH="arm32v7"
+        - export CONTAINER_ARCH="arm32v7" QEMU_ARCH="arm"
         - *do_build
         - *do_test
         - *do_ci_registry_push
@@ -151,7 +151,7 @@ build-arm64v8:
     extends: .build_job
     script:
         - *do_install_tools
-        - export CONTAINER_ARCH="arm64v8"
+        - export CONTAINER_ARCH="arm64v8" QEMU_ARCH="aarch64"
         - *do_build
         - *do_test
         - *do_ci_registry_push
