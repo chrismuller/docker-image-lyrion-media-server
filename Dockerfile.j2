@@ -7,7 +7,7 @@
 {%- set qemu_dict = {"amd64": None, "arm32v5": "arm", "arm32v7": "arm", "arm64v8": "aarch64"} %}
 {%- set qemu_arch = qemu_dict[container_arch] %}
 
-FROM {{ container_arch }}/debian:buster-slim
+FROM {{ container_arch }}/ubuntu:bionic
 LABEL maintainer="Mark Jonas <toertel@gmail.com>"
 
 {% if qemu_arch %}
