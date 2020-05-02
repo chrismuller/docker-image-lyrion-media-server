@@ -93,7 +93,7 @@ dockerfilelint:
 
 hadolint:
     extends: .check_job
-    image: "hadolint/hadolint:v1.17.5-alpine"
+    image: "hadolint/hadolint:v1.17.6-alpine"
     script:
         - hadolint --version
         - hadolint Dockerfile.amd64
