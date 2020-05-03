@@ -4,8 +4,10 @@
 #
 # SPDX-License-Identifier: MIT
 
-{%- set qemu_dict = {"amd64": None, "arm32v5": "arm", "arm32v7": "arm", "arm64v8": "aarch64"} %}
+{%- set qemu_dict = {"amd64": None,    "arm32v5": "arm", "arm32v7": "arm", "arm64v8": "aarch64"} %}
+{%- set pkg_dict =  {"amd64": "amd64", "arm32v5": "arm", "arm32v7": "arm", "arm64v8": "arm"} %}
 {%- set qemu_arch = qemu_dict[container_arch] %}
+{%- set pkg_arch = pkg_dict[container_arch] %}
 
 FROM {{ container_arch }}/ubuntu:bionic
 LABEL maintainer="Mark Jonas <toertel@gmail.com>"
@@ -15,7 +17,7 @@ COPY qemu-{{ qemu_arch }}-static /usr/bin/
 {%- endif %}
 
 ARG LMS_VERSION=7.9.2
-ARG LMS_URL=http://downloads.slimdevices.com/LogitechMediaServer_v${LMS_VERSION}/logitechmediaserver_${LMS_VERSION}_all.deb
+ARG LMS_URL=http://downloads.slimdevices.com/LogitechMediaServer_v${LMS_VERSION}/logitechmediaserver_${LMS_VERSION}_{{ pkg_arch }}.deb
 
 ENV SQUEEZE_VOL /srv/squeezebox
 ENV LANG C.UTF-8
