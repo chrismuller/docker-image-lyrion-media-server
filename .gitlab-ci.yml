@@ -13,7 +13,8 @@ variables:
     CONTAINER_REGISTRY_USER: toertel
 #   CONTAINER_REGISTRY_PASSWORD: see Settings > CI / CD > Variables
     CONTAINER_REGISTRY_REPO: logitech-media-server
-    CONTAINER_REGISTRY_IMAGE: $CONTAINER_REGISTRY/$CONTAINER_REGISTRY_USER/$CONTAINER_REGISTRY_REPO
+    CONTAINER_REGISTRY_IMAGE: ${CONTAINER_REGISTRY}/${CONTAINER_REGISTRY_USER}/${CONTAINER_REGISTRY_REPO}
+    LOCAL_REGISTRY_IMAGE: ${CONTAINER_REGISTRY_USER}/${CONTAINER_REGISTRY_REPO}
     BUILD_TAG: ${CI_COMMIT_REF_SLUG}_${CI_PIPELINE_ID}
     # Specify to Docker where to create the certificates, Docker will
     # create them automatically on boot, and will create
@@ -121,12 +122,12 @@ shellcheck:
 
 # Test image for given CONTAINER_ARCH
 .do_test: &do_test
-    - ./build/test.sh "toertel/logitech-media-server:${CONTAINER_ARCH}-latest"
+    - ./build/test.sh "${LOCAL_REGISTRY_IMAGE}:${CONTAINER_ARCH}-latest"
 
 # Push CONTAINER_ARCH image to CI registry with BUILD_TAG
 .do_ci_registry_push: &do_ci_registry_push
     - docker login "${CI_REGISTRY}" -u "${CI_REGISTRY_USER}" -p "${CI_REGISTRY_PASSWORD}"
-    - docker tag "${CONTAINER_REGISTRY_USER}/${CONTAINER_REGISTRY_REPO}:${CONTAINER_ARCH}-latest" "${CI_REGISTRY_IMAGE}:${CONTAINER_ARCH}-${BUILD_TAG}"
+    - docker tag "${LOCAL_REGISTRY_IMAGE}:${CONTAINER_ARCH}-latest" "${CI_REGISTRY_IMAGE}:${CONTAINER_ARCH}-${BUILD_TAG}"
     - docker push "${CI_REGISTRY_IMAGE}:${CONTAINER_ARCH}-${BUILD_TAG}"
 
 build-amd64:
