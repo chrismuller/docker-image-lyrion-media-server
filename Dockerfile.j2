@@ -9,7 +9,7 @@
 {%- set qemu_arch = qemu_dict[container_arch] %}
 {%- set pkg_arch = pkg_dict[container_arch] %}
 
-FROM {{ container_arch }}/ubuntu:bionic
+FROM {{ container_arch }}/debian:buster-slim
 LABEL maintainer="Mark Jonas <toertel@gmail.com>"
 
 {% if qemu_arch %}
@@ -35,6 +35,11 @@ RUN apt-get update && \
 		libio-socket-ssl-perl \
 		tzdata \
 		&& \
+{%- if qemu_arch == "arm" %}
+{#- Workaround for Debian Bug report #923479
+   https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=923479 #}
+	c_rehash && \
+{%- endif %}
 	apt-get clean && \
 	rm -rf /var/lib/apt/lists/*
 
