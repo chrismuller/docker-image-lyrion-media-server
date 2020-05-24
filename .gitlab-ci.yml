@@ -76,7 +76,9 @@ prepare-dockerfiles:
 
 reuse:
     extends: .check_job
-    image: "fsfe/reuse:0.8.1"
+    image:
+        name: "fsfe/reuse:0.10.1"
+        entrypoint: [""]
     script:
         - reuse lint
 
