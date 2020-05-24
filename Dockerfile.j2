@@ -37,8 +37,9 @@ LABEL \
 COPY qemu-{{ qemu_arch }}-static /usr/bin/
 {%- endif %}
 
-ENV SQUEEZE_VOL /srv/squeezebox
-ENV LANG C.UTF-8
+ENV \
+	SQUEEZE_VOL=/srv/squeezebox \
+	LANG=C.UTF-8
 
 ARG DEBIAN_FRONTEND=noninteractive
 
@@ -75,6 +76,5 @@ RUN userdel squeezeboxserver
 VOLUME $SQUEEZE_VOL
 EXPOSE 3483 3483/udp 9000 9090
 
-COPY entrypoint.sh /entrypoint.sh
-COPY start-squeezebox.sh /start-squeezebox.sh
+COPY entrypoint.sh start-squeezebox.sh /
 ENTRYPOINT ["/entrypoint.sh"]
