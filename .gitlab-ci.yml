@@ -34,9 +34,9 @@ variables:
         - docker
 
 .docker_job:
-    image: "docker:19.03.8"
+    image: "docker:19.03.9"
     services:
-        - name: "docker:19.03.8-dind"
+        - name: "docker:19.03.9-dind"
           command: ["--experimental"]    # Enable experimental features in Docker server
     tags:
         - docker
