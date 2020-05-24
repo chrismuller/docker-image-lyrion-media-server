@@ -115,7 +115,7 @@ shellcheck:
 ########## stage build ##########
 
 .do_install_tools: &do_install_tools
-    - apk update --no-cache && apk add --no-cache wget
+    - apk update --no-cache && apk add --no-cache git wget
 
 # Build image for given CONTAINER_ARCH
 .do_build: &do_build

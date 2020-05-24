@@ -18,4 +18,13 @@ CONTAINER_ARCH="$3"
 
 container_tag="${CONTAINER_REGISTRY_USER}/${CONTAINER_REGISTRY_REPO}:${CONTAINER_ARCH}-latest"
 echo "+++ Build ${container_tag}"
-docker build -f "Dockerfile.${CONTAINER_ARCH}" -t "${container_tag}" .
+BUILD_DATE=$(date -Iseconds)
+export BUILD_DATE
+IMAGE_VERSION=$(git describe --dirty)
+export IMAGE_VERSION
+COMMIT_SHA=${CI_COMMIT_SHA}
+export COMMIT_SHA
+echo "    BUILD_DATE=${BUILD_DATE}"
+echo "    IMAGE_VERSION=${IMAGE_VERSION}"
+echo "    COMMIT_SHA=${COMMIT_SHA}"
+docker build --build-arg BUILD_DATE --build-arg IMAGE_VERSION --build-arg COMMIT_SHA -f "Dockerfile.${CONTAINER_ARCH}" -t "${container_tag}" .
