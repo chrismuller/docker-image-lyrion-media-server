@@ -85,7 +85,7 @@ reuse:
 dockerfilelint:
     extends: .check_job
     image:
-        name: "replicated/dockerfilelint:eaca957"
+        name: "replicated/dockerfilelint:3d829ed"
         entrypoint: [""]
     script:
         - /dockerfilelint/bin/dockerfilelint --version
