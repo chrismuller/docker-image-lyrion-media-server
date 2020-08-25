@@ -4,7 +4,7 @@
 #
 # SPDX-License-Identifier: MIT
 
-QEMU_VERSION=v5.0.0-2
+QEMU_VERSION=v5.1.0-2
 QEMU_ARCHS="x86_64 arm aarch64"
 
 if [ $# -eq 1 ]; then
