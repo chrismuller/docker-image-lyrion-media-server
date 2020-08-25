@@ -14,7 +14,7 @@ FROM {{ container_arch }}/debian:buster-slim
 ARG BUILD_DATE
 ARG IMAGE_VERSION
 ARG COMMIT_SHA
-ARG LMS_VERSION=7.9.2
+ARG LMS_VERSION=7.9.3
 ARG LMS_URL=http://downloads.slimdevices.com/LogitechMediaServer_v${LMS_VERSION}/logitechmediaserver_${LMS_VERSION}_{{ pkg_arch }}.deb
 
 # https://github.com/opencontainers/image-spec/blob/master/annotations.md
