@@ -108,7 +108,8 @@ shellcheck:
     extends: .check_job
     image: "koalaman/shellcheck-alpine:v0.7.1"
     script:
-        - find . -name '*.sh' -print0 | xargs -0 shellcheck
+        - shellcheck --version
+        - find . -name '*.sh' -print0 | xargs -0 -n1 -I @@ sh -c '{ echo Checking "@@" ...; shellcheck "@@"; }'
     allow_failure: true
 
 
