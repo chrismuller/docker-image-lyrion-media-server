@@ -75,6 +75,7 @@ prepare-dockerfiles:
 ########## stage check ##########
 
 reuse:
+    needs: []
     extends: .check_job
     image:
         name: "fsfe/reuse:0.11.1"
@@ -83,6 +84,7 @@ reuse:
         - reuse lint
 
 dockerfilelint:
+    needs: [prepare-dockerfiles]
     extends: .check_job
     image:
         name: "replicated/dockerfilelint:3d829ed"
@@ -95,6 +97,7 @@ dockerfilelint:
     allow_failure: true
 
 hadolint:
+    needs: [prepare-dockerfiles]
     extends: .check_job
     image: "hadolint/hadolint:v1.18.0-alpine"
     script:
@@ -105,6 +108,7 @@ hadolint:
     allow_failure: true
 
 shellcheck:
+    needs: []
     extends: .check_job
     image: "koalaman/shellcheck-alpine:v0.7.1"
     script:
@@ -134,6 +138,7 @@ shellcheck:
     - docker push "${CI_REGISTRY_IMAGE}:${CONTAINER_ARCH}-${BUILD_TAG}"
 
 build-amd64:
+    needs: [prepare-dockerfiles]
     extends: .build_job
     script:
         - *do_install_tools
@@ -143,6 +148,7 @@ build-amd64:
         - *do_ci_registry_push
 
 build-arm32v7:
+    needs: [prepare-dockerfiles]
     extends: .build_job
     script:
         - *do_install_tools
@@ -152,6 +158,7 @@ build-arm32v7:
         - *do_ci_registry_push
 
 build-arm64v8:
+    needs: [prepare-dockerfiles]
     extends: .build_job
     script:
         - *do_install_tools
@@ -201,6 +208,7 @@ build-arm64v8:
     - docker run --rm mplatform/mquery:v0.2 ${CONTAINER_REGISTRY_IMAGE}:${IMAGE_TAG}
 
 release-latest:
+    needs: ["build-amd64", "build-arm32v7", "build-arm64v8"]
     extends: .release_job
     script:
         - *do_docker_experimental
@@ -214,6 +222,7 @@ release-latest:
         - when: never
 
 release-tagged:
+    needs: ["build-amd64", "build-arm32v7", "build-arm64v8"]
     extends: .release_job
     script:
         - *do_docker_experimental
