@@ -137,35 +137,18 @@ shellcheck:
     - docker tag "${LOCAL_REGISTRY_IMAGE}:${CONTAINER_ARCH}-latest" "${CI_REGISTRY_IMAGE}:${CONTAINER_ARCH}-${BUILD_TAG}"
     - docker push "${CI_REGISTRY_IMAGE}:${CONTAINER_ARCH}-${BUILD_TAG}"
 
-build-amd64:
+build:
     needs: [prepare-dockerfiles]
     extends: .build_job
     script:
         - *do_install_tools
-        - export CONTAINER_ARCH="amd64"
         - *do_build
         - *do_test
         - *do_ci_registry_push
-
-build-arm32v7:
-    needs: [prepare-dockerfiles]
-    extends: .build_job
-    script:
-        - *do_install_tools
-        - export CONTAINER_ARCH="arm32v7"
-        - *do_build
-        - *do_test
-        - *do_ci_registry_push
-
-build-arm64v8:
-    needs: [prepare-dockerfiles]
-    extends: .build_job
-    script:
-        - *do_install_tools
-        - export CONTAINER_ARCH="arm64v8"
-        - *do_build
-        - *do_test
-        - *do_ci_registry_push
+    parallel:
+        matrix:
+            - CONTAINER_ARCH: [amd64, arm32v7, arm64v8]
+              DUMMY_2ND_ITEM: [dummy]
 
 
 ########## stage release ##########
@@ -208,7 +191,7 @@ build-arm64v8:
     - docker run --rm mplatform/mquery:v0.2 ${CONTAINER_REGISTRY_IMAGE}:${IMAGE_TAG}
 
 release-latest:
-    needs: ["build-amd64", "build-arm32v7", "build-arm64v8"]
+    needs: [build]
     extends: .release_job
     script:
         - *do_docker_experimental
@@ -222,7 +205,7 @@ release-latest:
         - when: never
 
 release-tagged:
-    needs: ["build-amd64", "build-arm32v7", "build-arm64v8"]
+    needs: [build]
     extends: .release_job
     script:
         - *do_docker_experimental
