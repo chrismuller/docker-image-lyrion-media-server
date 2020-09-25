@@ -1,16 +1,25 @@
-#!/bin/sh
+#!/bin/bash
 
 # SPDX-FileCopyrightText: 2020 Mark Jonas <toertel@gmail.com>
 #
 # SPDX-License-Identifier: MIT
 
 QEMU_VERSION=v5.1.0-2
-QEMU_ARCHS="x86_64 arm aarch64"
 
+declare -A QEMU_ARCH
+QEMU_ARCH[amd64]="x86_64"
+QEMU_ARCH[arm32v7]="arm"
+QEMU_ARCH[arm64v8]="aarch64"
+
+# Download QEMU for given container architecture, else download all
 if [ $# -eq 1 ]; then
-  archs="$1"
+  archs=${QEMU_ARCH[$1]}
+  if [ -z "$archs" ]; then
+    echo "Unsupported architecture: $1"
+    exit 1
+  fi
 else
-  archs="${QEMU_ARCHS}"
+  archs=${QEMU_ARCH[*]}
 fi
 
 # Exit immediately if a command exits with a non-zero status
