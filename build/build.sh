@@ -8,8 +8,8 @@
 set -e
 
 if [ "$#" -ne 3 ]; then
-  echo "Usage: $0 REGISTRY_USER REGISTRY_REPO ARCHITECTURE" >&2
-  exit 1
+    echo "Usage: $0 REGISTRY_USER REGISTRY_REPO ARCHITECTURE" >&2
+    exit 1
 fi
 
 CONTAINER_REGISTRY_USER="$1"

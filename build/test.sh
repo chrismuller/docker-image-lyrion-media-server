@@ -4,8 +4,8 @@
 # SPDX-License-Identifier: MIT
 
 if [ $# -ne 1 ]; then
-  echo "Usage: $0 IMAGE" >&2
-  exit 1
+    echo "Usage: $0 IMAGE" >&2
+    exit 1
 fi
 
 IMAGE=$1
@@ -66,7 +66,7 @@ teardown() {
 
 test_processes() {
     docker exec -t ${CONTAINER} ps -A -o euser:16= -o comm:16= | tee "${TESTFILE}"
-    grep -q "squeezeboxserver squeezeboxserve" < "${TESTFILE}"
+    grep -q "squeezeboxserver squeezeboxserve" <"${TESTFILE}"
     test_eval $? "squeezeboxserver running with effective user squeezeboxserver."
 }
 
@@ -94,7 +94,7 @@ test_tls() {
 test_eval() {
     if [ "$1" -ne 0 ]; then
         echo "FAIL: $2"
-        exit 1;
+        exit 1
     else
         echo "PASS: $2"
     fi

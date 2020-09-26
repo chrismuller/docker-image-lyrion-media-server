@@ -13,13 +13,13 @@ QEMU_ARCH[arm64v8]="aarch64"
 
 # Download QEMU for given container architecture, else download all
 if [ $# -eq 1 ]; then
-  archs=${QEMU_ARCH[$1]}
-  if [ -z "$archs" ]; then
-    echo "Unsupported architecture: $1"
-    exit 1
-  fi
+    archs=${QEMU_ARCH[$1]}
+    if [ -z "$archs" ]; then
+        echo "Unsupported architecture: $1"
+        exit 1
+    fi
 else
-  archs=${QEMU_ARCH[*]}
+    archs=${QEMU_ARCH[*]}
 fi
 
 # Exit immediately if a command exits with a non-zero status
@@ -27,13 +27,13 @@ set -e
 
 TMPDIR=$(mktemp -d -t qemu-static_XXXXXX)
 
-cleanup () {
+cleanup() {
     rm -rf "${TMPDIR}"
 }
 
 trap cleanup EXIT
 
 for target_arch in ${archs}; do
-  wget -N -P "${TMPDIR}" "https://github.com/multiarch/qemu-user-static/releases/download/${QEMU_VERSION}/x86_64_qemu-${target_arch}-static.tar.gz"
-  tar -xvf "${TMPDIR}/x86_64_qemu-${target_arch}-static.tar.gz"
+    wget -N -P "${TMPDIR}" "https://github.com/multiarch/qemu-user-static/releases/download/${QEMU_VERSION}/x86_64_qemu-${target_arch}-static.tar.gz"
+    tar -xvf "${TMPDIR}/x86_64_qemu-${target_arch}-static.tar.gz"
 done
