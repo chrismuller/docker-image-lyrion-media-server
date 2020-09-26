@@ -116,6 +116,20 @@ shellcheck:
         - find . -name '*.sh' -print0 | xargs -0 -n1 -I @@ sh -c '{ echo Checking "@@" ...; shellcheck "@@"; }'
     allow_failure: true
 
+shfmt:
+    needs: []
+    extends: .check_job
+    image:
+        name: "mvdan/shfmt:v3.1.2-alpine"
+        entrypoint: [""]
+    script:
+        - pwd
+        - ls
+        - /bin/shfmt -version
+        - /bin/shfmt -f .
+        - /bin/shfmt -d .
+    allow_failure: true
+
 
 ########## stage build ##########
 
