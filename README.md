@@ -23,6 +23,8 @@ https://hub.docker.com/repository/docker/toertel/logitech-media-server.
 
 The project is a fork of [larsks/docker-image-logitech-media-server](https://github.com/larsks/docker-image-logitech-media-server).
 
+| :warning: Unfortunately the latest Squeezebox Radio firmware (7.7.3) comes with a bug which prevents it from connecting correctly to Logitech Media Server 8+. See https://github.com/Logitech/slimserver#sb-radio-and-logitech-media-server-8 for details and an easy mitigation. |
+| --- |
 ## Run directly
 
 ```
