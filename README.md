@@ -71,9 +71,8 @@ This image comes with prerequisites for some 3rd party plugins.
 
 ### Google Music
 
-To enable the [Google Music Plugin](https://github.com/squeezebox-googlemusic/squeezebox-googlemusic/), add the plugin XML URL to the Plugins settings page. You will also need to follow the [Usage Instructions](https://github.com/squeezebox-googlemusic/squeezebox-googlemusic/#usage) to setup authentication.
-
-    https://squeezebox-googlemusic.github.io/squeezebox-googlemusic/repository/repo.xml
+[Google Play Music is deprecated](https://blog.youtube/news-and-events/youtube-music-will-replace-google-play-music-end-2020/) and the
+[Google Music Squeezebox plugin](https://github.com/squeezebox-googlemusic/squeezebox-googlemusic) repository has been archived.
 
 ## Image building process
 
