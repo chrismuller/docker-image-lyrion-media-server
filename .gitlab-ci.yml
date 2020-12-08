@@ -162,7 +162,6 @@ build:
     parallel:
         matrix:
             - CONTAINER_ARCH: [amd64, arm32v7, arm64v8]
-              DUMMY_2ND_ITEM: [dummy]
 
 
 ########## stage release ##########
