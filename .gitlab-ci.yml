@@ -78,7 +78,7 @@ reuse:
     needs: []
     extends: .check_job
     image:
-        name: "fsfe/reuse:0.11.1"
+        name: "fsfe/reuse:0.12.1"
         entrypoint: [""]
     script:
         - reuse lint
