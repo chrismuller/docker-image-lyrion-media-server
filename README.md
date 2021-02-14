@@ -1,7 +1,7 @@
 <!--
 SPDX-FileCopyrightText: 2014 JingleManSweep
 SPDX-FileCopyrightText: 2015-2018 Lars Kellogg-Stedman <lars@oddbit.com>
-SPDX-FileCopyrightText: 2019-2020 Mark Jonas <toertel@gmail.com>
+SPDX-FileCopyrightText: 2019-2021 Mark Jonas <toertel@gmail.com>
 
 SPDX-License-Identifier: MIT
 -->
@@ -25,8 +25,8 @@ The project is a fork of [larsks/docker-image-logitech-media-server](https://git
 
 | :warning: Unfortunately the latest Squeezebox Radio firmware (7.7.3) comes with a bug which prevents it from connecting correctly to Logitech Media Server 8+. See https://github.com/Logitech/slimserver#sb-radio-and-logitech-media-server-8 for details and an easy mitigation. |
 | --- |
-## Run directly
 
+## Run directly
 ```
 docker run -d --init \
            -p 9000:9000 \
@@ -44,6 +44,11 @@ on port 80 (so you can use `http://yourserver/` without a port number
 as the URL), you can add `-p 80:9000`, but you *must* also include `-p
 9000:9000` because the players expect to be able to contact the server
 on that port.
+
+In case you are running multiple Logitech Media Servers in the same network
+which shall be able to discover another you have to add the option
+`--network host`. You should only do this if you really need this feature and
+you have an idea what the side effects are.
 
 ## Using docker-compose
 
