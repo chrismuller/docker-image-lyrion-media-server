@@ -8,7 +8,7 @@ version: "2.3"
 
 services:
   lms:
-    image: larsks/logitech-media-server
+    image: toertel/logitech-media-server
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - squeezebox:/srv/squeezebox
