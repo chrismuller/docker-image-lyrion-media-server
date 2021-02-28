@@ -59,15 +59,17 @@ following:
 
 ```
 volumes:
-    - ${AUDIO_DIR}:/srv/music
+  - "${AUDIO_DIR}:/srv/music:ro"
+  - "${PLAYLIST_DIR}:/srv/playlists"
 ```
 
-To provide a value for `AUDIO_DIR`, create a `.env`
-file that points `AUDIO_DIR` at the location of your music library,
-for example:
+To provide a value for `AUDIO_DIR` and `PLAYLIST_DIR`, create file named `.env`
+that points `AUDIO_DIR` and `PLAYLIST_DIR` at the location of your music
+library and the playlist folder respectively, for example:
 
 ```
 AUDIO_DIR=/home/USERNAME/Music
+PLAYLIST_DIR=/home/USERNAME/Playlists
 ```
 
 ## Plugins
