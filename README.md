@@ -27,6 +27,7 @@ The project is a fork of [larsks/docker-image-logitech-media-server](https://git
 | --- |
 
 ## Run directly
+
 ```
 docker run -d --init \
            -p 9000:9000 \
@@ -72,6 +73,10 @@ AUDIO_DIR=/home/USERNAME/Music
 PLAYLIST_DIR=/home/USERNAME/Playlists
 ```
 
+## Additional parameters
+
+The user and group ID used to run Logitech Media Server can be configured using the container's `SQUEEZE_UID` and `SQUEEZE_GID` environment variables.
+
 ## Plugins
 
 This image comes with prerequisites for some 3rd party plugins.
@@ -99,7 +104,8 @@ registered `binfmt_misc` handlers.
 docker run --rm --privileged multiarch/qemu-user-static:register --reset
 ```
 
-### Prepare Build
+### Prepare build
+
 To prepare the build download the required QEMU static user binaries.
 
 ```
@@ -113,6 +119,7 @@ To prepare the build download the required QEMU static user binaries.
 > [Python virtual environment](https://docs.python.org/3/tutorial/venv.html).
 
 ### Build Docker images
+
 Docker images for all supported platforms are built one after the other.
 
 ```
@@ -120,6 +127,7 @@ Docker images for all supported platforms are built one after the other.
 ```
 
 ### Test Docker image
+
 You can run a suite of tests on an image. Pass the name of the image to
 test.
 
@@ -128,5 +136,6 @@ test.
 ```
 
 ### References
+
 - [HomeOps - Building multi-arch docker images](https://lobradov.github.io/Building-docker-multiarch-images/)
 - [How to Build ARM Docker Images on Intel host](https://hotblackrobotics.github.io/en/blog/2018/01/22/docker-images-arm/)
