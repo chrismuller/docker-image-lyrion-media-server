@@ -7,7 +7,7 @@ SPDX-License-Identifier: MIT
 -->
 
 [![Pipeline status](https://gitlab.com/toertel/docker-image-logitech-media-server/badges/master/pipeline.svg)](https://gitlab.com/toertel/docker-image-logitech-media-server/pipelines)
-[![REUSE status](https://reuse.software/badge/reuse-compliant.svg)](https://api.reuse.software/info/gitlab.com/toertel/docker-image-logitech-media-server)
+[![REUSE status](https://api.reuse.software/badge/gitlab.com/toertel/docker-image-logitech-media-server)](https://api.reuse.software/info/gitlab.com/toertel/docker-image-logitech-media-server)
 
 # Docker Container for Logitech Media Server
 
