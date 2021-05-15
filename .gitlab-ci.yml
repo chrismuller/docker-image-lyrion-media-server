@@ -199,7 +199,7 @@ build:
     # Push manifest to official registry
     - docker manifest push "${CONTAINER_REGISTRY_IMAGE}:${IMAGE_TAG}"
     # Validate multi-arch manifest
-    - docker run --rm mplatform/mquery:v0.3 ${CONTAINER_REGISTRY_IMAGE}:${IMAGE_TAG}
+    - docker run --rm mplatform/mquery:v0.4.0 ${CONTAINER_REGISTRY_IMAGE}:${IMAGE_TAG}
 
 release-latest:
     needs: [build]
