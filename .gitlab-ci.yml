@@ -87,7 +87,7 @@ dockerfilelint:
     needs: [prepare-dockerfiles]
     extends: .check_job
     image:
-        name: "replicated/dockerfilelint:3d829ed"
+        name: "replicated/dockerfilelint:f7bdc89"
         entrypoint: [""]
     script:
         - /dockerfilelint/bin/dockerfilelint --version
