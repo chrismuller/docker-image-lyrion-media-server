@@ -58,11 +58,6 @@ RUN apt-get update && \
 		libio-socket-ssl-perl \
 		tzdata \
 		&& \
-{%- if qemu_arch == "arm" %}
-{#- Workaround for Debian Bug report #923479
-   https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=923479 #}
-	c_rehash && \
-{%- endif %}
 	apt-get clean && \
 	rm -rf /var/lib/apt/lists/*
 
