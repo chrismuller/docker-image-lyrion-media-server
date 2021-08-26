@@ -9,7 +9,7 @@
 {%- set qemu_arch = qemu_dict[container_arch] %}
 {%- set pkg_arch = pkg_dict[container_arch] %}
 
-FROM {{ container_arch }}/debian:buster-slim
+FROM {{ container_arch }}/debian:bullseye-slim
 
 ARG BUILD_DATE
 ARG IMAGE_VERSION
