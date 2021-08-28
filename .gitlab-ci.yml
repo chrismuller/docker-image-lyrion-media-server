@@ -99,7 +99,7 @@ dockerfilelint:
 hadolint:
     needs: [prepare-dockerfiles]
     extends: .check_job
-    image: "hadolint/hadolint:v2.4.1-alpine"
+    image: "hadolint/hadolint:v2.7.0-alpine"
     script:
         - hadolint --version
         - hadolint Dockerfile.amd64
