@@ -4,7 +4,7 @@
 #
 # SPDX-License-Identifier: MIT
 
-QEMU_VERSION=v5.2.0-2
+QEMU_VERSION=v6.1.0-1
 
 declare -A QEMU_ARCH
 QEMU_ARCH[amd64]="x86_64"
