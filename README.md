@@ -51,6 +51,10 @@ which shall be able to discover another you have to add the option
 `--network host`. You should only do this if you really need this feature and
 you have an idea what the side effects are.
 
+The *local-state-dir* `/srv/squeebox` stores prefs, logs, and cache. If it is
+not explicitly mounted during the start of the container an anonymous volume
+will be created.
+
 ## Using docker-compose
 
 There is a [docker-compose.yml](docker-compose.yml) included in this
@@ -72,6 +76,10 @@ library and the playlist folder respectively, for example:
 AUDIO_DIR=/home/USERNAME/Music
 PLAYLIST_DIR=/home/USERNAME/Playlists
 ```
+
+The *local-state-dir* is created in a named volume *squeezebox*. If you want to use
+a host directory instead you need to modify the [docker-compose.yml](docker-compose.yml)
+accordingly.
 
 ## Additional parameters
 
