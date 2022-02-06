@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2014 JingleManSweep
 # SPDX-FileCopyrightText: 2015-2018 Lars Kellogg-Stedman <lars@oddbit.com>
-# SPDX-FileCopyrightText: 2019-2021 Mark Jonas <toertel@gmail.com>
+# SPDX-FileCopyrightText: 2019-2022 Mark Jonas <toertel@gmail.com>
 #
 # SPDX-License-Identifier: MIT
 
@@ -32,6 +32,9 @@ LABEL \
 	org.opencontainers.image.title="Docker image for Logitech Media Server" \
 	org.opencontainers.image.description="Docker image for Logitech Media Server which powers Squeezebox devices" \
 	maintainer="Mark Jonas <toertel@gmail.com>"
+
+HEALTHCHECK --interval=5m --timeout=3s \
+	CMD curl --fail -s http://localhost:9000 || exit 1
 
 {% if qemu_arch %}
 COPY qemu-{{ qemu_arch }}-static /usr/bin/
