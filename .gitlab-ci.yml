@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2020-2021 Mark Jonas <toertel@gmail.com>
+# SPDX-FileCopyrightText: 2020-2022 Mark Jonas <toertel@gmail.com>
 #
 # SPDX-License-Identifier: MIT
 
@@ -34,9 +34,9 @@ variables:
         - docker
 
 .docker_job:
-    image: "docker:20.10.8"
+    image: "docker:20.10.16"
     services:
-        - name: "docker:20.10.8-dind"
+        - name: "docker:20.10.16-dind"
           command: ["--experimental"]    # Enable experimental features in Docker server
     tags:
         - docker
@@ -78,7 +78,7 @@ reuse:
     needs: []
     extends: .check_job
     image:
-        name: "fsfe/reuse:0.13.0"
+        name: "fsfe/reuse:1.0.0"
         entrypoint: [""]
     script:
         - reuse lint
@@ -99,7 +99,7 @@ dockerfilelint:
 hadolint:
     needs: [prepare-dockerfiles]
     extends: .check_job
-    image: "hadolint/hadolint:v2.7.0-alpine"
+    image: "hadolint/hadolint:v2.10.0-alpine"
     script:
         - hadolint --version
         - hadolint Dockerfile.amd64
@@ -110,7 +110,7 @@ hadolint:
 shellcheck:
     needs: []
     extends: .check_job
-    image: "koalaman/shellcheck-alpine:v0.7.2"
+    image: "koalaman/shellcheck-alpine:v0.8.0"
     script:
         - shellcheck --version
         - find . -name '*.sh' -print0 | xargs -0 -n1 -I @@ sh -c '{ echo Checking "@@" ...; shellcheck "@@"; }'
@@ -120,7 +120,7 @@ shfmt:
     needs: []
     extends: .check_job
     image:
-        name: "mvdan/shfmt:v3.3.1-alpine"
+        name: "mvdan/shfmt:v3.5.1-alpine"
         entrypoint: [""]
     script:
         - /bin/shfmt -version
