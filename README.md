@@ -96,7 +96,27 @@ This image comes with prerequisites for some 3rd party plugins.
 
 ## Image building process
 
+### Prepare build
+
+#### j2cli
+
+The build process uses Jinja2, specifically the
+[j2cli](https://pypi.org/project/j2cli/) command-line tool, for filling out a
+Dockerfile template. If you cannot find it in your distro's repository you
+can alternatively install *j2cli* using *pip*. In this case it is recommended
+to install it in a
+[Python virtual environment](https://docs.python.org/3/tutorial/venv.html).
+You might want to have a look at [pipx](https://github.com/pypa/pipx).
+
 ### Register QEMU binfmt_misc handlers
+
+#### Generic
+
+To prepare the build download the required QEMU static user binaries.
+
+```
+./build/prepare.sh
+```
 
 Register `qemu-*-static` for all supported processors (except the
 current one) as `binfmt_misc` handlers. You only need to do this once.
@@ -112,21 +132,14 @@ registered `binfmt_misc` handlers.
 docker run --rm --privileged multiarch/qemu-user-static:register --reset
 ```
 
-### Prepare build
+#### Ubuntu
 
-To prepare the build download the required QEMU static user binaries.
+To build ARM images on an AMD64 machine QEMU is used. Thus,
+*qemu-user-static* needs to be installed.
 
 ```
-./build/prepare.sh
+sudo apt install qemu-user-static
 ```
-
-> The build process uses Jinja2, specifically the
-> [j2cli](https://pypi.org/project/j2cli/) command-line tool, for filling out a
-> Dockerfile template. If you cannot find it in your distro's repository you
-> can alternatively install *j2cli* using *pip*. In this case it is recommended
-> to install it in a
-> [Python virtual environment](https://docs.python.org/3/tutorial/venv.html).
-> You might want to have a look at [pipx](https://github.com/pypa/pipx).
 
 ### Build Docker images
 
