@@ -122,9 +122,11 @@ To prepare the build download the required QEMU static user binaries.
 
 > The build process uses Jinja2, specifically the
 > [j2cli](https://pypi.org/project/j2cli/) command-line tool, for filling out a
-> Dockerfile template. Most likely you will need to install *j2cli* using *pip*.
-> It is recommended to install it in a
+> Dockerfile template. If you cannot find it in your distro's repository you
+> can alternatively install *j2cli* using *pip*. In this case it is recommended
+> to install it in a
 > [Python virtual environment](https://docs.python.org/3/tutorial/venv.html).
+> You might want to have a look at [pipx](https://github.com/pypa/pipx).
 
 ### Build Docker images
 
