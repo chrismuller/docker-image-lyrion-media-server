@@ -145,7 +145,7 @@ shfmt:
 
 # Push CONTAINER_ARCH image to CI registry with BUILD_TAG
 .do_ci_registry_push: &do_ci_registry_push
-    - docker login "${CI_REGISTRY}" -u "${CI_REGISTRY_USER}" -p "${CI_REGISTRY_PASSWORD}"
+    - echo "${CI_REGISTRY_PASSWORD}" | docker login "${CI_REGISTRY}" -u "${CI_REGISTRY_USER}" --password-stdin
     - docker tag "${LOCAL_REGISTRY_IMAGE}:${CONTAINER_ARCH}-latest" "${CI_REGISTRY_IMAGE}:${CONTAINER_ARCH}-${BUILD_TAG}"
     - docker push "${CI_REGISTRY_IMAGE}:${CONTAINER_ARCH}-${BUILD_TAG}"
 
@@ -173,7 +173,7 @@ build:
 # Pull images from CI registry (placed there by build)
 .do_ci_registry_pull: &do_ci_registry_pull
     # Pull previously built images from CI registry
-    - docker login "${CI_REGISTRY}" -u "${CI_REGISTRY_USER}" -p "${CI_REGISTRY_PASSWORD}"
+    - echo "${CI_REGISTRY_PASSWORD}" | docker login "${CI_REGISTRY}" -u "${CI_REGISTRY_USER}" --password-stdin
     - docker pull "${CI_REGISTRY_IMAGE}:amd64-${BUILD_TAG}"
     - docker pull "${CI_REGISTRY_IMAGE}:arm32v7-${BUILD_TAG}"
     - docker pull "${CI_REGISTRY_IMAGE}:arm64v8-${BUILD_TAG}"
@@ -185,7 +185,7 @@ build:
     - docker tag "${CI_REGISTRY_IMAGE}:arm32v7-${BUILD_TAG}" "${CONTAINER_REGISTRY_IMAGE}:arm32v7-${IMAGE_TAG}"
     - docker tag "${CI_REGISTRY_IMAGE}:arm64v8-${BUILD_TAG}" "${CONTAINER_REGISTRY_IMAGE}:arm64v8-${IMAGE_TAG}"
     # Push images to official registry
-    - docker login "${CONTAINER_REGISTRY}" -u "${CONTAINER_REGISTRY_USER}" -p "${CONTAINER_REGISTRY_PASSWORD}"
+    - echo "${CONTAINER_REGISTRY_PASSWORD}" | docker login "${CONTAINER_REGISTRY}" -u "${CONTAINER_REGISTRY_USER}" --password-stdin
     - docker push "${CONTAINER_REGISTRY_IMAGE}:amd64-${IMAGE_TAG}"
     - docker push "${CONTAINER_REGISTRY_IMAGE}:arm32v7-${IMAGE_TAG}"
     - docker push "${CONTAINER_REGISTRY_IMAGE}:arm64v8-${IMAGE_TAG}"
