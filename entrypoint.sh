@@ -8,9 +8,9 @@
 : "${SQUEEZE_UID:=1000}"
 : "${SQUEEZE_GID:=1000}"
 
-groupadd -g $SQUEEZE_GID squeezeboxserver
+groupadd -g "$SQUEEZE_GID" squeezeboxserver
 
-useradd -u $SQUEEZE_UID -g $SQUEEZE_GID \
+useradd -u "$SQUEEZE_UID" -g "$SQUEEZE_GID" \
     -d /usr/share/squeezeboxserver/ \
     -c 'Logitech Media Server' \
     squeezeboxserver
