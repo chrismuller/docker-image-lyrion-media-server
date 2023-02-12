@@ -119,7 +119,7 @@ shfmt:
     needs: []
     extends: .check_job
     image:
-        name: "mvdan/shfmt:v3.5.1-alpine"
+        name: "mvdan/shfmt:v3.6.0-alpine"
         entrypoint: [""]
     script:
         - /bin/shfmt -version
