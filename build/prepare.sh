@@ -1,10 +1,10 @@
 #!/bin/bash
 
-# SPDX-FileCopyrightText: 2020-2022 Mark Jonas <toertel@gmail.com>
+# SPDX-FileCopyrightText: 2020-2023 Mark Jonas <toertel@gmail.com>
 #
 # SPDX-License-Identifier: MIT
 
-QEMU_VERSION=v7.1.0-2
+QEMU_VERSION=v7.2.0-1
 
 declare -A QEMU_ARCH
 QEMU_ARCH[amd64]="x86_64"
