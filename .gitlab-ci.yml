@@ -136,6 +136,7 @@ shfmt:
 # Build image for given CONTAINER_ARCH
 .do_build: &do_build
     - ./build/prepare.sh "${CONTAINER_ARCH}"
+    - docker run --rm --privileged multiarch/qemu-user-static --reset -p yes
     - ./build/build.sh "${CONTAINER_REGISTRY_USER}" "${CONTAINER_REGISTRY_REPO}" "${CONTAINER_ARCH}"
 
 # Test image for given CONTAINER_ARCH
