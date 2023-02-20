@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2014 JingleManSweep
 # SPDX-FileCopyrightText: 2015-2018 Lars Kellogg-Stedman <lars@oddbit.com>
-# SPDX-FileCopyrightText: 2019-2022 Mark Jonas <toertel@gmail.com>
+# SPDX-FileCopyrightText: 2019-2023 Mark Jonas <toertel@gmail.com>
 #
 # SPDX-License-Identifier: MIT
 
@@ -14,7 +14,7 @@ FROM {{ container_arch }}/debian:bullseye-slim
 ARG BUILD_DATE
 ARG IMAGE_VERSION
 ARG COMMIT_SHA
-ARG LMS_VERSION=8.3.0
+ARG LMS_VERSION=8.3.1
 ARG LMS_URL=http://downloads.slimdevices.com/LogitechMediaServer_v${LMS_VERSION}/logitechmediaserver_${LMS_VERSION}_{{ pkg_arch }}.deb
 
 # https://github.com/opencontainers/image-spec/blob/master/annotations.md
