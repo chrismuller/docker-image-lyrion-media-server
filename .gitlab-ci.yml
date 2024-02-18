@@ -209,7 +209,7 @@ build:
     - export MINOR="$(echo "${semver}" | awk -F '[-+.]' '{print $2}')"
     - export PATCH="$(echo "${semver}" | awk -F '[-+.]' '{print $3}')"
 
-release-latest:
+release-next:
     needs: [build]
     extends: .release_job
     script:
