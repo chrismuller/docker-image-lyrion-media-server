@@ -1,6 +1,6 @@
 #!/bin/sh
 
-# SPDX-FileCopyrightText: 2020 Mark Jonas <toertel@gmail.com>
+# SPDX-FileCopyrightText: 2020-2024 Mark Jonas <toertel@gmail.com>
 # SPDX-License-Identifier: MIT
 
 if [ $# -ne 1 ]; then
@@ -50,7 +50,7 @@ setup() {
     docker exec -t ${CONTAINER} apt-get update -y -qq
     test_eval $? "Update package db."
 
-    docker exec -t ${CONTAINER} apt-get install -y -qq netcat procps
+    docker exec -t ${CONTAINER} apt-get install -y -qq --no-install-recommends netcat-openbsd procps
     test_eval $? "Install additional packages."
 }
 
