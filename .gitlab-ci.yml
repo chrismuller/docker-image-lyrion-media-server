@@ -55,11 +55,11 @@ variables:
 
 prepare-dockerfiles:
     extends: .prepare_job
-    image: "debian:bullseye-slim"
+    image: "debian:bookworm-slim"
     script:
         - apt-get update
         - apt-get install -y --no-install-recommends python3-pip python3-setuptools python3-wheel
-        - pip install j2cli
+        - pip install --break-system-packages j2cli
         - ./build/create.sh amd64
         - ./build/create.sh arm32v7
         - ./build/create.sh arm64v8
