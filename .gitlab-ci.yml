@@ -30,15 +30,11 @@ variables:
 
 .check_job:
     stage: check
-    tags:
-        - docker
 
 .docker_job:
     image: "docker:24.0.7"
     services:
         - name: "docker:24.0.7-dind"
-    tags:
-        - docker
 
 .build_job:
     extends: .docker_job
