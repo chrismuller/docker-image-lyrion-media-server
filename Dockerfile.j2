@@ -14,7 +14,7 @@ FROM {{ container_arch }}/debian:bookworm-slim
 ARG BUILD_DATE
 ARG IMAGE_VERSION
 ARG COMMIT_SHA
-ARG LMS_VERSION=8.4.0
+ARG LMS_VERSION=8.5.0
 ARG LMS_URL=https://archive.lms-community.org/LogitechMediaServer_v${LMS_VERSION}/logitechmediaserver_${LMS_VERSION}_{{ pkg_arch }}.deb
 
 # https://github.com/opencontainers/image-spec/blob/master/annotations.md
