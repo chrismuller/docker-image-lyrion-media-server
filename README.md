@@ -1,7 +1,7 @@
 <!--
 SPDX-FileCopyrightText: 2014 JingleManSweep
 SPDX-FileCopyrightText: 2015-2018 Lars Kellogg-Stedman <lars@oddbit.com>
-SPDX-FileCopyrightText: 2019-2021 Mark Jonas <toertel@gmail.com>
+SPDX-FileCopyrightText: 2019-2024 Mark Jonas <toertel@gmail.com>
 
 SPDX-License-Identifier: MIT
 -->
@@ -23,7 +23,7 @@ https://hub.docker.com/repository/docker/toertel/logitech-media-server.
 
 The project is a fork of [larsks/docker-image-logitech-media-server](https://github.com/larsks/docker-image-logitech-media-server).
 
-| :warning: Unfortunately the latest Squeezebox Radio firmware (7.7.3) comes with a bug which prevents it from connecting correctly to Logitech Media Server 8+. See https://github.com/Logitech/slimserver#sb-radio-and-logitech-media-server-8 for details and an easy mitigation. Alternatively, you can install the community firmware which does not have the bug. See https://forums.slimdevices.com/showthread.php?113479-Announce-Community-Firmware-for-Squeezebox-Radio-Touch-Controller-and-LMS-8 for details. |
+| :warning: Unfortunately the last official Squeezebox Radio firmware (7.7.3) comes with a bug which prevents it from connecting correctly to Logitech Media Server 8+. You can install the community firmware which does not have the bug. See https://forums.slimdevices.com/forum/user-forums/3rd-party-software/1699666-how-and-why-to-install-the-community-firmware-step-by-step for details. |
 | --- |
 
 ## Run directly
