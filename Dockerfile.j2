@@ -14,8 +14,8 @@ FROM {{ container_arch }}/debian:bookworm-slim
 ARG BUILD_DATE
 ARG IMAGE_VERSION
 ARG COMMIT_SHA
-ARG LMS_VERSION=8.5.2
-ARG LMS_URL=https://archive.lms-community.org/LogitechMediaServer_v${LMS_VERSION}/logitechmediaserver_${LMS_VERSION}_{{ pkg_arch }}.deb
+ARG LMS_VERSION=8.5.3
+ARG LMS_URL=https://archive.lms-community.org/LogitechMediaServer_v${LMS_VERSION}/logitechmediaserver_${LMS_VERSION}~1727189510_{{ pkg_arch }}.deb
 
 # https://github.com/opencontainers/image-spec/blob/master/annotations.md
 LABEL \
@@ -29,8 +29,8 @@ LABEL \
 	org.opencontainers.image.vendor="Mark Jonas <toertel@gmail.com>" \
 	org.opencontainers.image.licenses="" \
 	org.opencontainers.image.ref.name="" \
-	org.opencontainers.image.title="Docker image for Logitech Media Server" \
-	org.opencontainers.image.description="Docker image for Logitech Media Server which powers Squeezebox devices" \
+	org.opencontainers.image.title="Docker image for Lyrion Media Server" \
+	org.opencontainers.image.description="Docker image for Lyrion Media Server (formerly Logitech Media Server) which powers Squeezebox devices" \
 	maintainer="Mark Jonas <toertel@gmail.com>"
 
 HEALTHCHECK --interval=5m --timeout=3s \
