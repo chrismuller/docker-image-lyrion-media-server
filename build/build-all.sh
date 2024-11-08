@@ -4,7 +4,7 @@
 #
 # SPDX-License-Identifier: MIT
 
-CONTAINER_REGISTRY_USER=chrismuller
+CONTAINER_REGISTRY_USER=chrismuller007
 CONTAINER_REGISTRY_REPO=lyrion-media-server
 CONTAINER_ARCHS="amd64 arm32v7 arm64v8"
 
