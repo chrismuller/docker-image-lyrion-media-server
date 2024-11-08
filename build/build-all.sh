@@ -4,8 +4,8 @@
 #
 # SPDX-License-Identifier: MIT
 
-CONTAINER_REGISTRY_USER=toertel
-CONTAINER_REGISTRY_REPO=logitech-media-server
+CONTAINER_REGISTRY_USER=chrismuller
+CONTAINER_REGISTRY_REPO=lyrion-media-server
 CONTAINER_ARCHS="amd64 arm32v7 arm64v8"
 
 # Exit immediately if a command exits with a non-zero status
