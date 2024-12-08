@@ -14,8 +14,8 @@ FROM {{ container_arch }}/debian:bookworm-slim
 ARG BUILD_DATE
 ARG IMAGE_VERSION
 ARG COMMIT_SHA
-ARG LMS_VERSION=8.5.3
-ARG LMS_URL=https://downloads.lms-community.org/nightly/logitechmediaserver_${LMS_VERSION}~1727189510_{{ pkg_arch }}.deb
+ARG LMS_VERSION=9.0.0
+ARG LMS_URL=https://downloads.lms-community.org/LyrionMusicServer_v${LMS_VERSION}/lyrionmusicserver_${LMS_VERSION}_{{ pkg_arch }}.deb
 
 # https://github.com/opencontainers/image-spec/blob/master/annotations.md
 LABEL \
