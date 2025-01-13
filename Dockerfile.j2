@@ -6,10 +6,12 @@
 
 {%- set qemu_dict = {"amd64": None,    "arm32v5": "arm", "arm32v7": "arm", "arm64v8": "aarch64"} %}
 {%- set pkg_dict =  {"amd64": "amd64", "arm32v5": "arm", "arm32v7": "arm", "arm64v8": "arm"} %}
+{%- set pull_dict = {"amd64": "linux/amd64", "arm32v7": "linux/arm/v7", "arm64v8": "linux/arm64/v8"} %}
 {%- set qemu_arch = qemu_dict[container_arch] %}
 {%- set pkg_arch = pkg_dict[container_arch] %}
+{%- set pull_arch = pull_dict[container_arch] %}
 
-FROM {{ container_arch }}/debian:bookworm-slim
+FROM --platform={{ pull_arch }} {{ container_arch }}/debian:bookworm-slim
 
 ARG BUILD_DATE
 ARG IMAGE_VERSION
