@@ -7,6 +7,7 @@
 CONTAINER_REGISTRY_USER=chrismuller007
 CONTAINER_REGISTRY_REPO=lyrion-media-server
 CONTAINER_ARCHS="amd64 arm32v7 arm64v8"
+# CONTAINER_ARCHS="arm32v7"
 
 # Exit immediately if a command exits with a non-zero status
 set -e
