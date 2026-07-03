@@ -16,7 +16,7 @@ FROM --platform={{ pull_arch }} {{ container_arch }}/debian:bookworm-slim
 ARG BUILD_DATE
 ARG IMAGE_VERSION
 ARG COMMIT_SHA
-ARG LMS_VERSION=9.1.0
+ARG LMS_VERSION=9.1.1
 # ARG LMS_VERSION=9.0.4~1760847989
 ARG LMS_URL=https://downloads.lms-community.org/LyrionMusicServer_v${LMS_VERSION}/lyrionmusicserver_${LMS_VERSION}_{{ pkg_arch }}.deb
 # ARG LMS_URL=https://downloads.lms-community.org/nightly/lyrionmusicserver_${LMS_VERSION}_{{ pkg_arch }}.deb
